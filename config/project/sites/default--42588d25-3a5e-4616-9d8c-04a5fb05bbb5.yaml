@@ -1,0 +1,9 @@
+baseUrl: $PRIMARY_SITE_URL
+enabled: true
+handle: default
+hasUrls: true
+language: nl
+name: 'Oscar Alexander (NL)'
+primary: true
+siteGroup: 2002d907-0587-4d07-af9c-c4efdccdf56d # Oscar Alexander
+sortOrder: 1

@@ -1,0 +1,60 @@
+.contact {
+    border-top: 1px solid var(--color-border-hc);
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-l);
+    margin: 0 var(--gutter);
+    padding: var(--size-l) 0 var(--section-padding-y);
+
+    &__title {
+        font-family: var(--font-2);
+        font-size: var(--font-size-l);
+        font-weight: 600;
+    }
+
+    &__links {
+        align-items: flex-start;
+        display: flex;
+        flex-direction: column;
+        font-size: clamp(1.25rem, 6.4vw, 8rem);
+        gap: .25em;
+    }
+
+    &__phone {
+        align-items: center;
+        display: flex;
+        gap: .3em;
+    }
+
+    &__whatsapp {
+        display: block;
+        position: relative;
+        transition: color var(--duration-m);
+
+        // A comfortable tap target on small screens, where the icon is tiny
+        &::after {
+            content: '';
+            inset: -.75rem;
+            position: absolute;
+        }
+
+        svg {
+            display: block;
+            fill: currentColor;
+            height: .7em;
+            width: .7em;
+        }
+    }
+
+    &__link {
+        font-family: var(--font-2);
+        font-weight: 600;
+        letter-spacing: -.03em;
+        line-height: 1;
+        overflow-wrap: anywhere;
+        text-decoration-line: underline;
+        text-decoration-thickness: .06em;
+        text-underline-offset: .12em;
+        transition: color var(--duration-m);
+    }
+}

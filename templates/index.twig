@@ -1,0 +1,48 @@
+{% extends '_layout' %}
+
+{% block title %}OSCAR ALEXANDER®{% endblock %}
+
+{% block hero %}
+    <div class="intro">
+        <div class="intro__text">
+            {{ entry.intro }}
+        </div>
+        {% set tools = {
+            figma: 'Figma',
+            craftcms: 'Craft CMS',
+            php: 'PHP 8',
+            laravel: 'Laravel',
+            livewire: 'Livewire',
+            claude: 'Claude Code',
+        } %}
+        <ul class="intro__tools" aria-label="{{ 'Tools I use'|t }}">
+            {% for icon, label in tools %}
+                <li class="intro__tool">
+                    {{ svg('@root/src/icons/' ~ icon ~ '.svg')|attr({ 'aria-hidden': 'true', class: 'intro__toolIcon' }) }}
+                    {{ label }}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section class="services" aria-labelledby="services-title">
+        <h2 class="services__title" id="services-title">{{ 'What I do'|t }}</h2>
+        <ul class="services__list">
+            {% for service in craft.entries.section('services').all() %}
+                <li class="service">
+                    <h3 class="service__title">
+                        {% if service.lucideIcon %}
+                            <i data-lucide="{{ service.lucideIcon }}" aria-hidden="true"></i>
+                        {% endif %}
+                        {{ service.title }}
+                    </h3>
+                    <div class="service__text rich-text">
+                        {{ service.intro }}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}

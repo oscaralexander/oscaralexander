@@ -1,0 +1,86 @@
+/**
+ * The page’s colour field: a background and a soft ellipse, each cycling
+ * through its own palette at its own pace, so the pair never repeats in step.
+ * Registered so the colours interpolate, and so Glow.js can read the ellipse’s
+ * current colour. Animated on the root so everything can use them: the body
+ * paints the background, the header tints itself with it.
+ */
+@property --backdrop-bg {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #FFD8F8;
+}
+
+@property --backdrop-fg {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #FFDEC5;
+}
+
+@keyframes backdrop-bg {
+    0%, 100% { --backdrop-bg: #FFD8F8; }
+    33.333% { --backdrop-bg: #CBF2E5; }
+    66.667% { --backdrop-bg: #E5E3FF; }
+}
+
+@keyframes backdrop-fg {
+    0%, 100% { --backdrop-fg: #FFDEC5; }
+    33.333% { --backdrop-fg: #F8F2BE; }
+    66.667% { --backdrop-fg: #CDEEFF; }
+}
+
+:root {
+    animation: backdrop-bg 9s linear infinite, backdrop-fg 10.5s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+/**
+ * Fixed behind everything, the full size of the viewport.
+ */
+.backdrop {
+    inset: 0;
+    pointer-events: none;
+    position: fixed;
+    z-index: -1;
+
+    &__glow,
+    &__glowCanvas {
+        height: 100%;
+        inset: 0;
+        position: absolute;
+        width: 100%;
+    }
+
+    // A circle whose radius is half the viewport’s longer side, centred
+    // horizontally with its centre on the top edge: the top half is off-canvas.
+    // Glow.js draws the same shape at rest.
+    &__glow {
+        aspect-ratio: 1;
+        background: var(--backdrop-fg);
+        border-radius: 50%;
+        filter: blur(80px);
+        height: auto;
+        inset: 0 auto auto 50%;
+        translate: -50% -50%;
+        width: max(100vw, 100vh);
+    }
+
+    &__glowCanvas {
+        display: none;
+    }
+}
+
+// Only once the context is up and has drawn — until then the CSS layer holds
+// the field, so a failed or lost context never leaves a bare page.
+.backdrop--glowLive {
+    .backdrop__glow {
+        display: none;
+    }
+
+    .backdrop__glowCanvas {
+        display: block;
+    }
+}

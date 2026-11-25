@@ -1,0 +1,27 @@
+defaultPlacement: end
+enableVersioning: false
+entryTypes:
+  -
+    uid: be6b1015-d582-4a90-8ea4-350a0454d476 # Home
+handle: home
+maxAuthors: 1
+minAuthors: 1
+name: Home
+previewTargets:
+  -
+    label: 'Primaire invoer-pagina'
+    refresh: '1'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  42588d25-3a5e-4616-9d8c-04a5fb05bbb5: # Oscar Alexander (NL)
+    enabledByDefault: true
+    hasUrls: true
+    template: index.twig
+    uriFormat: __home__
+  b0094cab-fe1e-4d43-a4ad-f4a8fa2ef22b: # Oscar Alexander (EN)
+    enabledByDefault: true
+    hasUrls: true
+    template: index.twig
+    uriFormat: __home__
+type: single

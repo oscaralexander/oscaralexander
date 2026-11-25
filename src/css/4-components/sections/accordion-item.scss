@@ -1,0 +1,70 @@
+@use '@css/2-tools/mixins' as *;
+
+.accordionItem {
+    border-top: 1px solid var(--color-border);
+
+    &__toggle {
+        align-items: flex-start;
+        color: var(--color-text-hc);
+        display: flex;
+        flex-direction: column;
+        gap: var(--size-xs);
+        padding: var(--size-l) var(--size-xl) var(--size-l) 0;
+        position: relative;
+        text-align: left;
+        width: 100%;
+
+        &[aria-expanded=true] {
+            &::after {
+                transform: rotate(180deg);
+            }
+
+            &+.accordionItem__content {
+                height: max-content;
+
+                .accordionItem__body {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+        }
+
+        &::after {
+            background: var(--color-text-lc);
+            content: '';
+            display: block;
+            height: 1rem;
+            mask-image: url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><polyline points="14 5 8 11 2 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/></svg>');
+            right: 0;
+            position: absolute;
+            top: calc(50% - .5rem);
+            transition: var(--duration-m) ease;
+            width: 1rem;
+        }
+    }
+
+    &__content {
+        overflow-y: clip;
+        height: 0;
+        transition: var(--duration-l) cubic-bezier(.75, 0, .175, 1);
+    }
+
+    &__body {
+        opacity: 0;
+        padding-bottom: 2rem;
+        transform: scale(0.9);
+        transition: var(--duration-l) cubic-bezier(.75, 0, .175, 1);
+        transform-origin: top left;
+    }
+
+    &__title {
+        color: var(--color-text-hc);
+        font-size: var(--font-size-xl);
+    }
+
+    @include screen-min(l) {
+        &:first-child {
+            border-top: none;
+        }
+    }
+}

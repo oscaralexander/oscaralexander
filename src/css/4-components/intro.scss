@@ -1,0 +1,39 @@
+@use '@css/2-tools/mixins' as *;
+
+.intro {
+    padding: clamp(3rem, 9vw, 9rem) var(--gutter) clamp(4rem, 10vw, 10rem);
+
+    &__text {
+        color: var(--color-text-hc);
+        font-family: var(--font-2);
+        font-size: clamp(2rem, 5.2vw, 5rem);
+        font-weight: 500;
+        letter-spacing: -.025em;
+        line-height: 1;
+        max-width: 15em;
+        text-wrap: balance;
+    }
+
+    &__tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--size-m) var(--size-xl);
+        list-style: none;
+        margin-top: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    &__tool {
+        align-items: center;
+        color: var(--color-text-hc);
+        display: flex;
+        font-weight: 500;
+        gap: .6em;
+    }
+
+    &__toolIcon {
+        fill: currentColor;
+        flex: 0 0 auto;
+        height: 1.5em;
+        width: 1.5em;
+    }
+}

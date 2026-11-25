@@ -1,0 +1,10 @@
+.ctas {
+    align-items: center;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+
+    &--center {
+        justify-content: center;
+    }
+}

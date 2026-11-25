@@ -1,0 +1,26 @@
+.masthead {
+    container-type: inline-size;
+    padding: var(--site-header-height) var(--gutter) 0;
+    view-timeline: --masthead block;
+
+    &__name {
+        color: var(--color-text-hc);
+        font-family: var(--font-2);
+        // Fills the width exactly: see --masthead-ratio
+        font-size: calc(100cqi / var(--masthead-ratio));
+        font-stretch: 75%;
+        font-variation-settings: 'opsz' 96;
+        font-weight: 800;
+        letter-spacing: 0;
+        line-height: .78;
+        padding-top: .06em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    &__mark {
+        font-size: .2em;
+        margin-left: .1em;
+        vertical-align: top;
+    }
+}

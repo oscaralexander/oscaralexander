@@ -1,0 +1,18 @@
+@font-face {
+    font-display: swap;
+    font-family: 'Uncut Sans';
+    font-style: normal;
+    font-weight: 100 900;
+    src: url('@fonts/uncut-sans-variable.woff2') format('woff2') tech(variations),
+         url('@fonts/uncut-sans-variable.woff2') format('woff2-variations');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Bricolage Grotesque';
+    font-stretch: 75% 100%;
+    font-style: normal;
+    font-weight: 200 800;
+    src: url('@fonts/bricolage-grotesque-variable.woff2') format('woff2') tech(variations),
+         url('@fonts/bricolage-grotesque-variable.woff2') format('woff2-variations');
+}

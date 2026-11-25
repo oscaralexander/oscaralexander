@@ -1,0 +1,77 @@
+dateModified: 1792485799
+elementSources:
+  craft\elements\Entry:
+    -
+      key: '*'
+      page: Entries
+      type: native
+    -
+      key: singles
+      page: Entries
+      type: native
+    -
+      heading: Structuren
+      key: 'heading:baf083e1-1f14-4669-8b40-79d99f690fd5'
+      page: Entries
+      type: heading
+    -
+      key: 'section:64999d27-64e3-491c-9bd8-37bd435d6bf4' # Pages
+      page: Entries
+      type: native
+    -
+      defaultSort:
+        - structure
+        - asc
+      defaultViewMode: ''
+      disabled: false
+      key: 'section:1f79f670-1a6e-4cc7-9da2-f488e49b606e' # Services
+      page: Entries
+      tableAttributes:
+        - status
+        - slug
+        - link
+      type: native
+email:
+  fromEmail: mail@oscaralexander.com
+  fromName: OSCARALEXANDER®
+  transportType: craft\mail\transportadapters\Sendmail
+meta:
+  __names__:
+    1f79f670-1a6e-4cc7-9da2-f488e49b606e: Services # Services
+    2002d907-0587-4d07-af9c-c4efdccdf56d: 'Oscar Alexander' # Oscar Alexander
+    5466ba2a-7a49-4c9f-94b0-b0dfd3200c42: 'Rich text' # Rich text
+    42588d25-3a5e-4616-9d8c-04a5fb05bbb5: 'Oscar Alexander (NL)' # Oscar Alexander (NL)
+    64999d27-64e3-491c-9bd8-37bd435d6bf4: Pages # Pages
+    b0094cab-fe1e-4d43-a4ad-f4a8fa2ef22b: 'Oscar Alexander (EN)' # Oscar Alexander (EN)
+    b2bd43eb-9b95-4aa6-985e-597df9c7388a: Home # Home
+    be6b1015-d582-4a90-8ea4-350a0454d476: Home # Home
+    d2bf3eb2-950e-40e0-aae0-e6f1571c6455: Service # Service
+    e4b03c43-1547-4163-bcff-dcdca91e0e35: Page # Page
+    f18a3485-9c13-487f-a3c6-ac7b4b83f8be: Icon # Icon
+plugins:
+  ckeditor:
+    edition: standard
+    enabled: true
+    schemaVersion: 5.6.0.0
+  mcp:
+    edition: lite
+    enabled: true
+    schemaVersion: 1.6.0
+  vite:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
+system:
+  edition: solo
+  live: true
+  name: 'Oscar Alexander'
+  retryDuration: null
+  schemaVersion: 5.11.0.2
+  timeZone: America/Los_Angeles
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

@@ -1,0 +1,9 @@
+.site-footer {
+    color: var(--color-text-hc);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--font-size-s);
+    gap: var(--size-s) var(--size-l);
+    justify-content: space-between;
+    padding: var(--size-l) var(--gutter);
+}

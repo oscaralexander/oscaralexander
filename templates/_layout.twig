@@ -1,0 +1,101 @@
+{%- import _self as layout -%}
+
+{#- The URL of the current page within a given site, or empty when it has no counterpart there -#}
+{%- macro siteVersionUrl(site, pageEntry) -%}
+    {%- if pageEntry -%}
+        {{- pageEntry.siteId == site.id
+            ? pageEntry.url
+            : (pageEntry.localized.siteId(site.id).one().url ?? '') -}}
+    {%- else -%}
+        {{- siteUrl(craft.app.request.pathInfo, null, null, site.id) -}}
+    {%- endif -%}
+{%- endmacro -%}
+
+{%- set pageEntry = entry is defined and entry ? entry : null -%}
+{%- set currentSite = craft.app.sites.currentSite -%}
+{%- set sites = craft.app.sites.getSitesByGroupId(currentSite.groupId) -%}
+
+{#-
+    This page in each site of the group. `url` is empty where there’s no
+    translation: those sites are left out of the hreflang tags, and the
+    language switch falls back to their home page.
+-#}
+{%- set localizations = sites|map(site => {
+    site: site,
+    url: layout.siteVersionUrl(site, pageEntry)|trim,
+}) -%}
+{%- set canonicalUrl = localizations|filter(l => l.site.id == currentSite.id)|map(l => l.url)|first -%}
+{%- set alternates = localizations|filter(l => l.url) -%}
+{%- set defaultAlternate = alternates|filter(l => l.site.primary)|first -%}
+<!DOCTYPE html>
+<html lang="{{ currentSite.language }}" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}{% endblock %}</title>
+        {% if canonicalUrl %}
+            <link rel="canonical" href="{{ canonicalUrl }}">
+        {% endif %}
+        {% for alternate in alternates %}
+            <link rel="alternate" hreflang="{{ alternate.site.language }}" href="{{ alternate.url }}">
+        {% endfor %}
+        {% if defaultAlternate %}
+            <link rel="alternate" hreflang="x-default" href="{{ defaultAlternate.url }}">
+        {% endif %}
+        {{ craft.vite.script('src/js/index.js', false, { 'defer': true }) }}
+    </head>
+    <body>
+        <div class="backdrop js-glow" aria-hidden="true">
+            <div class="backdrop__glow"></div>
+            <canvas class="backdrop__glowCanvas js-glowCanvas"></canvas>
+        </div>
+        {%- set isHome = pageEntry and pageEntry.section.handle == 'home' -%}
+        {%- set name = 'Oscar Alexander' -%}
+        <header class="site-header">
+            <a href="{{ siteUrl() }}" class="site-header__logo">{{ name }}<sup aria-hidden="true">®</sup></a>
+            <div class="site-header__nav">
+                <nav aria-label="{{ 'Language'|t }}">
+                    <ul class="site-header__langs">
+                        {% for localization in localizations %}{% set language = localization.site.language %}
+                            <li>
+                                {% if localization.site.id == currentSite.id %}
+                                    <span lang="{{ language }}" aria-current="true">{{ language|split('-')|first|upper }}</span>
+                                {% else %}
+                                    <a href="{{ localization.url ?: localization.site.baseUrl }}" lang="{{ language }}" hreflang="{{ language }}">{{ language|split('-')|first|upper }}</a>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+                <a href="#contact">{{ 'Contact'|t }}</a>
+            </div>
+        </header>
+        <div class="masthead">
+            {%- tag isHome ? 'h1' : 'p' with { class: 'masthead__name' } -%}
+                {{ name }}<span class="masthead__mark" aria-hidden="true">®</span>
+            {%- endtag -%}
+        </div>
+        {% block hero %}{% endblock %}
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <h2 class="contact__title" id="contact-title">{{ 'Have a project in mind?'|t }}</h2>
+            <div class="contact__links">
+                <a class="contact__link" href="mailto:mail@oscaralexander.com">mail@oscaralexander.com</a>
+                <div class="contact__phone">
+                    <a class="contact__link" href="tel:+31647092525">06 47 09 25 25</a>
+                    <a class="contact__whatsapp" href="https://wa.me/31647092525" aria-label="{{ 'Message me on WhatsApp'|t }}">
+                        {{- svg('@root/src/icons/whatsapp.svg')|attr({ 'aria-hidden': 'true' }) -}}
+                    </a>
+                </div>
+            </div>
+        </section>
+        <footer class="site-footer">
+            <p>© {{ now|date('Y') }} {{ name|upper }}</p>
+            <p>{{ 'Brand & digital design, full-stack development'|t }}</p>
+        </footer>
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <script>lucide.createIcons();</script>
+    </body>
+</html>

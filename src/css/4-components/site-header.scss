@@ -1,0 +1,110 @@
+@use '@css/2-tools/mixins' as *;
+
+/**
+ * Fully transparent. White text in difference mode inverts whatever passes
+ * underneath, so it stays legible over the pastel field (where it turns dark)
+ * as well as over the black masthead and headings (where it stays white).
+ */
+.site-header {
+    --color-link: #FFF;
+    --color-link-hover: rgba(255, 255, 255, .6);
+
+    align-items: center;
+    color: #FFF;
+    display: flex;
+    font-size: var(--font-size-s);
+    font-weight: 500;
+    gap: var(--size-l);
+    height: var(--site-header-height);
+    inset: 0 0 auto;
+    justify-content: space-between;
+    mix-blend-mode: difference;
+    padding: 0 var(--gutter);
+    position: fixed;
+    z-index: 50;
+
+    &__logo {
+        font-family: var(--font-2);
+        font-size: var(--font-size-l);
+        font-stretch: 75%;
+        font-weight: 800;
+        letter-spacing: -.01em;
+        text-transform: uppercase;
+        white-space: nowrap;
+
+        sup {
+            font-size: .5em;
+            margin-left: .1em;
+            vertical-align: super;
+        }
+    }
+
+    &__nav {
+        align-items: center;
+        display: flex;
+        gap: var(--size-l);
+        margin-left: auto;
+    }
+
+    &__langs {
+        display: flex;
+        gap: .75em;
+        list-style: none;
+
+        a {
+            color: rgba(255, 255, 255, .6);
+
+            &:hover {
+                color: #FFF;
+            }
+        }
+    }
+
+    a:focus-visible {
+        outline-color: #FFF;
+    }
+}
+
+/**
+ * The small logo takes over once the masthead has scrolled out of view.
+ * Without scroll-driven animations it simply stays visible.
+ */
+@supports (animation-timeline: view()) {
+    body {
+        timeline-scope: --masthead;
+    }
+
+    .site-header__logo {
+        animation: site-header-logo linear both;
+        animation-range: exit 60% exit 100%;
+        animation-timeline: --masthead;
+    }
+
+    @keyframes site-header-logo {
+        from {
+            opacity: 0;
+            translate: 0 .5em;
+            visibility: hidden;
+        }
+
+        to {
+            opacity: 1;
+            translate: 0 0;
+            visibility: visible;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        @keyframes site-header-logo {
+            from {
+                opacity: 0;
+                visibility: hidden;
+            }
+
+            to {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+    }
+}

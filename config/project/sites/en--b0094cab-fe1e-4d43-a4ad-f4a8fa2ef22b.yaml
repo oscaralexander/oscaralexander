@@ -1,0 +1,9 @@
+baseUrl: '@siteUrl/en'
+enabled: '1'
+handle: en
+hasUrls: true
+language: en
+name: 'Oscar Alexander (EN)'
+primary: false
+siteGroup: 2002d907-0587-4d07-af9c-c4efdccdf56d # Oscar Alexander
+sortOrder: 2
