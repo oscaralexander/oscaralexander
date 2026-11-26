@@ -45,7 +45,7 @@ fieldLayouts:
             handle: intro
             instructions: null
             label: Intro
-            oldFieldUid: 5466ba2a-7a49-4c9f-94b0-b0dfd3200c42 # Rich text
+            oldFieldUid: null
             required: false
             tip: null
             type: craft\fieldlayoutelements\CustomField
@@ -55,6 +55,143 @@ fieldLayouts:
             width: 100
         name: Inhoud
         uid: a14f9307-c63b-4ac9-a0cc-8c17a4e67f75
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e02506f6-338a-48a2-bd34-a494d0c615b0 # Heading
+            handle: askTitle
+            instructions: null
+            label: Titel
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ff41b4e7-767f-48aa-bbdb-3029b96b705c
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a0ecb0de-fcb9-45c6-9b59-b2b00fc9f413 # Ask me for
+            handle: null
+            instructions: null
+            label: Kolommen
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d5914140-56d4-4b8d-b965-d214566140d4
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Waar moet je me voor vragen'
+        uid: 459732e7-1cf2-4eeb-823e-360c2c7f291c
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e02506f6-338a-48a2-bd34-a494d0c615b0 # Heading
+            handle: aboutTitle
+            instructions: null
+            label: Titel
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: cf159207-5e9e-4f5d-bc9b-a7520b48e397
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f08ad308-9831-4279-bb9c-7a386d375e02 # Photo
+            handle: aboutPhoto
+            instructions: 'Staand, 3:4'
+            label: Foto
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e2ad0f4d-60d6-4c1b-ab4e-69fad25167d7
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5466ba2a-7a49-4c9f-94b0-b0dfd3200c42 # Rich text
+            handle: aboutText
+            instructions: null
+            label: Bio
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 42d49d94-ae5f-4d23-a5c3-759898ef3bc1
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Over mij'
+        uid: b1222631-2975-418d-93b1-825556cf6760
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a1d80f06-b4cd-4180-aa40-1e1b4514e4cd # SEO-titel
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8c024bf8-af05-437f-a8d8-2dd9f42ffcc9
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b85465ab-7509-44e0-a214-7b146b2e78f1 # SEO-omschrijving
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b57a8811-0fd1-420d-ab1a-1ea99bc8156f
+            userCondition: null
+            warning: null
+            width: 100
+        name: SEO
+        uid: 3bed28af-a4ca-4926-ac5d-9a914bf2028e
         userCondition: null
     thumbFieldKey: null
 handle: home

@@ -1,0 +1,43 @@
+.availability {
+    align-items: center;
+    display: inline-flex;
+    font-weight: 500;
+    gap: .6em;
+
+    &__dot {
+        background: var(--color-available);
+        border-radius: 50%;
+        flex: 0 0 auto;
+        height: .5em;
+        position: relative;
+        width: .5em;
+
+        &::after {
+            animation: availability-pulse 2s cubic-bezier(0, 0, .2, 1) infinite;
+            background: inherit;
+            border-radius: inherit;
+            content: '';
+            inset: 0;
+            position: absolute;
+        }
+    }
+}
+
+@keyframes availability-pulse {
+    from {
+        opacity: .75;
+        scale: 1;
+    }
+
+    75%,
+    to {
+        opacity: 0;
+        scale: 3;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .availability__dot::after {
+        animation: none;
+    }
+}

@@ -1,0 +1,54 @@
+fieldLayouts:
+  31408ade-8074-4224-856d-93a289f2dd83:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f08ad308-9831-4279-bb9c-7a386d375e02 # Photo
+            handle: ogImage
+            instructions: 'Afbeelding bij het delen van de site op social media en in chats. Wordt bijgesneden tot 1200 × 630.'
+            label: 'Deelafbeelding (og:image)'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f3fc0d5d-0de1-4142-97f4-cc762c10a676
+            userCondition: null
+            warning: null
+            width: 100
+        name: SEO
+        uid: 254af42a-ea38-4bec-8f48-fa683cca483f
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d9912765-c151-4ea2-b459-6d8dd1c32d79 # Head-scripts
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 309010bc-1819-4ed9-b779-48a6f8875d16
+            userCondition: null
+            warning: null
+            width: 100
+        name: Scripts
+        uid: 6c755986-a2f7-4bd0-8193-8457b1c360cf
+        userCondition: null
+    thumbFieldKey: null
+handle: settings
+name: Instellingen
+sortOrder: 1

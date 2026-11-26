@@ -90,27 +90,27 @@
         display: flex;
         font-size: var(--font-size-xs);
         padding: var(--size-l) 0;
+    }
 
-        &-links {
-            align-items: center;
-            display: flex;
-            gap: var(--size-s);
+    &__legal-links {
+        align-items: center;
+        display: flex;
+        gap: var(--size-s);
+    }
+
+    &__legal-item {
+        display: flex;
+
+        &:not(:last-child)::after {
+            content: '·';
+            display: inline-block;
+            margin-left: var(--size-s);
+            opacity: .5;
         }
+    }
 
-        &-item {
-            display: flex;
-
-            &:not(:last-child)::after {
-                content: '·';
-                display: inline-block;
-                margin-left: var(--size-s);
-                opacity: .5;
-            }
-        }
-
-        &-link {
-            display: flex;
-        }
+    &__legal-link {
+        display: flex;
     }
 
     a {

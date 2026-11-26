@@ -8,6 +8,7 @@
 
     &__title {
         font-family: var(--font-2);
+        font-stretch: var(--font-2-stretch);
         font-size: var(--font-size-l);
         font-weight: 600;
     }
@@ -48,13 +49,12 @@
 
     &__link {
         font-family: var(--font-2);
+        font-stretch: var(--font-2-stretch);
         font-weight: 600;
         letter-spacing: -.03em;
         line-height: 1;
         overflow-wrap: anywhere;
-        text-decoration-line: underline;
-        text-decoration-thickness: .06em;
-        text-underline-offset: .12em;
+        text-decoration-line: none;
         transition: color var(--duration-m);
     }
 }

@@ -26,16 +26,16 @@
         align-items: baseline;
         display: flex;
         gap: .5em;
+    }
 
-        &-from {
-            color: var(--color-text-hc);
-        }
+    &__price-from {
+        color: var(--color-text-hc);
+    }
 
-        &-value {
-            color: var(--color-text-hc);
-            font-size: var(--font-size-xxl);
-            font-weight: 700;
-        }
+    &__price-value {
+        color: var(--color-text-hc);
+        font-size: var(--font-size-xxl);
+        font-weight: 700;
     }
 
     &__description {

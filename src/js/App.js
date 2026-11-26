@@ -1,3 +1,8 @@
+/**
+ * `textSplit` → `text-split`, so a binding name maps onto its `.js-` hook class.
+ */
+const toKebabCase = (name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+
 export default class App {
     constructor(bindings = {}) {
         this.bindings = this.normalizeBindings(bindings);
@@ -11,7 +16,7 @@ export default class App {
      */
     normalizeBindings(bindings) {
         return Object.entries(bindings).map(([name, binding]) => {
-            const { component, options = {}, selector = `.js-${name}` } =
+            const { component, options = {}, selector = `.js-${toKebabCase(name)}` } =
                 typeof binding === 'function' ? { component: binding } : binding;
 
             return { component, name, options, selector };

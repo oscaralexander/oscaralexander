@@ -1,13 +1,15 @@
 .ticker {
     cursor: grab;
     overflow: hidden;
-    touch-action: none;
+    // Horizontal drags are ours, vertical swipes still scroll the page
+    touch-action: pan-y;
     user-select: none;
 
     &__inner {
-        display: inline-flex;
+        display: flex;
         flex-flow: row nowrap;
         height: 100%;
+        width: max-content;
         will-change: transform;
     }
 

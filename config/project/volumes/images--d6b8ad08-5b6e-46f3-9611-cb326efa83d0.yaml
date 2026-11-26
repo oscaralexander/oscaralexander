@@ -1,0 +1,75 @@
+altTranslationKeyFormat: null
+altTranslationMethod: language
+fieldLayouts:
+  55e855e6-f006-481a-aca8-a4a63126412a:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: false
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\assets\AssetTitleField
+            uid: 51c9dc32-0d0d-4b00-98a7-18691c4d4592
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            attribute: alt
+            class: null
+            cols: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            instructions: null
+            label: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: true
+            required: false
+            rows: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\assets\AltField
+            uid: e3ced336-1826-44d4-8bb2-2b269aee8d43
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhoud
+        uid: a6896d88-d301-4c47-974a-4d910ccf35b6
+        userCondition: null
+    thumbFieldKey: null
+fs: images
+handle: images
+name: Images
+propagationMethod: all
+sortOrder: 1
+subpath: ''
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+transformFs: null
+transformSubpath: ''

@@ -57,21 +57,21 @@
         &__submenu {
             padding: 0 0 var(--size-m) 0;
 
-            &-link {
-                color: var(--nav-color-link);
-                font-size: var(--font-size-l);
-                font-weight: 500;
-                display: block;
-                padding: var(--size-s) 0 var(--size-s) calc(var(--gutter) * 2);
-
-                &:hover {
-                    color: var(--nav-color-link-hover);
-                }
-            }
-
-            .menu__submenuToggle:checked+& {
+            .menu__submenu-toggle:checked+& {
                 height: auto;
                 opacity: 1;
+            }
+        }
+
+        &__submenu-link {
+            color: var(--nav-color-link);
+            display: block;
+            font-size: var(--font-size-l);
+            font-weight: 500;
+            padding: var(--size-s) 0 var(--size-s) calc(var(--gutter) * 2);
+
+            &:hover {
+                color: var(--nav-color-link-hover);
             }
         }
     }
@@ -125,7 +125,7 @@
             }
         }
 
-        &__submenuToggle {
+        &__submenu-toggle {
             display: none;
         }
 
@@ -139,19 +139,19 @@
             position: absolute;
             transform: translateX(-50%);
             width: max-content;
+        }
 
-            &-link {
-                border-radius: var(--border-radius-s);
-                color: var(--nav-color-link);
-                display: block;
-                padding: var(--size-s) var(--size-m);
-                transition: var(--duration-s);
-                white-space: nowrap;
+        &__submenu-link {
+            border-radius: var(--border-radius-s);
+            color: var(--nav-color-link);
+            display: block;
+            padding: var(--size-s) var(--size-m);
+            transition: var(--duration-s);
+            white-space: nowrap;
 
-                &:hover {
-                    background: var(--color-bg-tint);
-                    color: var(--nav-color-link-hover);
-                }
+            &:hover {
+                background: var(--color-bg-tint);
+                color: var(--nav-color-link-hover);
             }
         }
     }

@@ -1,9 +1,9 @@
 export default class Nav {
     constructor($el) {
         this.$el = $el;
-        this.$menu = this.$el.querySelector('.js-navMenu');
-        this.$menuOverlay = this.$el.querySelector('.js-navMenuOverlay');
-        this.$menuToggle = this.$el.querySelector('.js-navMenuToggle');
+        this.$menu = this.$el.querySelector('.js-nav-menu');
+        this.$menuOverlay = this.$el.querySelector('.js-nav-menu-overlay');
+        this.$menuToggle = this.$el.querySelector('.js-nav-menu-toggle');
 
         this.abortController = new AbortController();
         this.previousScrollY = null;

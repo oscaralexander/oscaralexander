@@ -6,7 +6,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default class Equinox {
     constructor($el) {
         this.$el = $el;
-        this.$scroller = $el.closest('.js-equinoxScroller') ?? window;
+        this.$scroller = $el.closest('.js-equinox-scroller') ?? window;
         this.abortController = new AbortController();
         this.isInitialized = false;
         this.isOnce = $el.dataset.hasOwnProperty('equinoxOnce');
@@ -30,7 +30,7 @@ export default class Equinox {
                 $el.classList.toggle('is-visible', self.isActive);
 
                 if (self.isActive) {
-                    $el.classList.add('is-visibleOnce');
+                    $el.classList.add('is-visible-once');
                 }
 
                 $el.dispatchEvent(
@@ -51,7 +51,7 @@ export default class Equinox {
                     $el.style.setProperty('--equinox-pos', String(self.progress));
 
                     if (!this.isInitialized) {
-                        $el.classList.add('is-equinoxSet');
+                        $el.classList.add('is-equinox-set');
                         this.isInitialized = true;
                     }
                 }

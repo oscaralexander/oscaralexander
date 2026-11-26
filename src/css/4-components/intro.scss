@@ -6,12 +6,12 @@
     &__text {
         color: var(--color-text-hc);
         font-family: var(--font-2);
+        font-stretch: var(--font-2-stretch);
         font-size: clamp(2rem, 5.2vw, 5rem);
-        font-weight: 500;
+        font-weight: 400;
         letter-spacing: -.025em;
-        line-height: 1;
+        line-height: var(--line-height-s);
         max-width: 15em;
-        text-wrap: balance;
     }
 
     &__tools {
@@ -26,12 +26,20 @@
         align-items: center;
         color: var(--color-text-hc);
         display: flex;
+        font-size: var(--font-size-l);
         font-weight: 500;
-        gap: .6em;
+        gap: .5em;
     }
 
-    &__toolIcon {
-        fill: currentColor;
+    &__cta {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--size-m) var(--size-l);
+        margin-top: clamp(3rem, 6vw, 4.5rem);
+    }
+
+    &__tool-icon {
         flex: 0 0 auto;
         height: 1.5em;
         width: 1.5em;

@@ -1,9 +1,9 @@
-.blogListItem {
+.blog-list-item {
     align-items: center;
     display: flex;
     gap: var(--size-m);
 
-    &__imageLink {
+    &__image-link {
         display: block;
         flex: 0 0 5rem;
     }

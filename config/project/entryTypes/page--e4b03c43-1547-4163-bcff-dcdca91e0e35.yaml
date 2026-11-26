@@ -39,6 +39,46 @@ fieldLayouts:
         name: Inhoud
         uid: 6004d3a8-2f3f-49d5-93c4-a501a781cc6d
         userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a1d80f06-b4cd-4180-aa40-1e1b4514e4cd # SEO-titel
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b49ed322-8b78-4664-aea7-1853e96d134c
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b85465ab-7509-44e0-a214-7b146b2e78f1 # SEO-omschrijving
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 4b8bac6f-4f90-48e7-9893-bcf1a5da4106
+            userCondition: null
+            warning: null
+            width: 100
+        name: SEO
+        uid: c89dd468-ff82-4ead-9e8a-92f39c3e1c6e
+        userCondition: null
     thumbFieldKey: null
 handle: page
 hasTitleField: true

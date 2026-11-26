@@ -1,11 +1,11 @@
 @use '@css/2-tools/mixins' as *;
 
-.textMedia {
-    &__pictureLarge {
+.text-media {
+    &__picture-large {
         display: none;
     }
 
-    &__mediaCol {
+    &__media-col {
         display: none;
     }
 
@@ -24,8 +24,8 @@
         position: absolute;
         width: 100%;
 
-        .textMedia__picture--parallax &,
-        .textMedia__pictureLarge--parallax & {
+        .text-media__picture--parallax &,
+        .text-media__picture-large--parallax & {
             height: 125%;
             transform: translate3d(0, calc(var(--equinox-pos) * 20%), 0);
         }
@@ -51,13 +51,13 @@
     }
 
     @include screen-min(m) {
-        &__textCol {
-            .textMedia__media {
+        &__text-col {
+            .text-media__media {
                 display: none;
             }
         }
 
-        &__mediaCol {
+        &__media-col {
             display: block;
         }
 
@@ -75,16 +75,16 @@
     }
 
     @include screen-min(l) {
-        &__pictureLarge {
+        &__picture-large {
             display: block;
             position: absolute;
             overflow: hidden;
 
-            .textMedia--left & {
+            .text-media--left & {
                 inset: 0 0 0 50%;
             }
 
-            .textMedia--right & {
+            .text-media--right & {
                 inset: 0 50% 0 0;
             }
         }
@@ -93,20 +93,20 @@
             border-radius: var(--media-border-radius-l);
         }
 
-        &:has(.textMedia__pictureLarge) {
-            .textMedia__picture {
+        &:has(.text-media__picture-large) {
+            .text-media__picture {
                 display: none;
             }
         }
 
-        &.textMedia--left:has(.textMedia__pictureLarge) {
-            .textMedia__textCol {
+        &.text-media--left:has(.text-media__picture-large) {
+            .text-media__text-col {
                 padding-right: var(--size-xxl);
             }
         }
 
-        &.textMedia--right:has(.textMedia__pictureLarge) {
-            .textMedia__textCol {
+        &.text-media--right:has(.text-media__picture-large) {
+            .text-media__text-col {
                 padding-left: var(--size-xxl);
             }
         }

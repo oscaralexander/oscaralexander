@@ -1,0 +1,38 @@
+/**
+ * Two tickers running in opposite directions, tilted back as one plane so the
+ * rows recede into the page.
+ */
+.showcase {
+    --showcase-gap: clamp(.5rem, 1.25vw, 1.25rem);
+    --showcase-item-width: clamp(15rem, 34vw, 38rem);
+
+    background: var(--color-bg-tint);
+    overflow: clip;
+    padding-block: clamp(2rem, 6vw, 6rem);
+
+    // Wider than the viewport, so the narrowing far edge still runs off-screen.
+    // The perspective is part of the stage's own transform rather than set on
+    // the section, so Showcase.js can shift the stage without changing how it
+    // is projected; it also trims the vertical space the tilt leaves behind.
+    &__stage {
+        display: grid;
+        gap: var(--showcase-gap);
+        margin-inline: -20%;
+        transform: perspective(1400px) rotateX(32deg);
+        transform-origin: 50% 50%;
+    }
+
+    &__item {
+        padding-right: var(--showcase-gap);
+        width: var(--showcase-item-width);
+
+        &>.showcase__image {
+            aspect-ratio: 16 / 9;
+            border-radius: var(--media-border-radius-m);
+            display: block;
+            height: auto;
+            object-fit: cover;
+            width: 100%;
+        }
+    }
+}

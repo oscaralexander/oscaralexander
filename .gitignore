@@ -7,3 +7,5 @@
 /web/cpresources
 /web/dist
 /.ddev/.env*
+/web/temp
+/web/uploads

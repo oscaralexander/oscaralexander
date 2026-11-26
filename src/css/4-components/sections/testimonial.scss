@@ -32,33 +32,33 @@
         align-items: center;
         display: flex;
         gap: 1rem;
+    }
 
-        &-image {
-            border-radius: 50%;
-            flex: 0 0 3.5rem;
-            width: 3.5rem;
-            height: 3.5rem;
-        }
+    &__author-image {
+        border-radius: 50%;
+        flex: 0 0 3.5rem;
+        height: 3.5rem;
+        width: 3.5rem;
+    }
 
-        &-text {
-            line-height: var(--line-height-l);
-        }
+    &__author-text {
+        line-height: var(--line-height-l);
+    }
 
-        &-name {
-            color: var(--color-text-hc);
-            font-weight: 600;
-        }
+    &__author-name {
+        color: var(--color-text-hc);
+        font-weight: 600;
+    }
 
-        &-company {
-            font-size: var(--font-size-s);
-            color: var(--color-text-lc);
-        }
+    &__author-company {
+        color: var(--color-text-lc);
+        font-size: var(--font-size-s);
+    }
 
-        &-subtitle {
-            color: var(--color-text-lc);
-            font-size: var(--font-size-s);
-            line-height: var(--line-height-s);
-        }
+    &__author-subtitle {
+        color: var(--color-text-lc);
+        font-size: var(--font-size-s);
+        line-height: var(--line-height-s);
     }
 
     @include screen-min(l) {

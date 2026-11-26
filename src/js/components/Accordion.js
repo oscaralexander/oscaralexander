@@ -6,7 +6,7 @@ export default class Accordion {
     }
 
     initListeners() {
-        this.$$toggle = this.$el.querySelectorAll('.js-accordionItemToggle');
+        this.$$toggle = this.$el.querySelectorAll('.js-accordion-item-toggle');
 
         this.$$toggle.forEach($toggle => {
             $toggle.addEventListener('click', this.onToggle.bind(this), {

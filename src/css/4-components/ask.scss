@@ -1,0 +1,77 @@
+@use '@css/2-tools/mixins' as *;
+
+/**
+ * The kinds of projects to ask me for: a title beside up to three columns,
+ * laid out on the same grid as the services above.
+ */
+.ask {
+    display: grid;
+    gap: var(--size-xl) var(--gutter);
+    padding: var(--section-padding-y) var(--gutter);
+
+    &__title {
+        font-family: var(--font-2);
+        font-size: var(--font-size-l);
+        font-stretch: var(--font-2-stretch);
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    &__list {
+        display: grid;
+        gap: 0 var(--gutter);
+        list-style: none;
+    }
+
+    &__item {
+        border-top: 1px solid var(--color-border-hc);
+        display: flex;
+        flex-direction: column;
+        gap: var(--size-xl);
+        padding: var(--size-l) 0 var(--size-xxl);
+    }
+
+    &__item-title {
+        align-items: baseline;
+        display: flex;
+        font-family: var(--font-2);
+        font-size: clamp(1.5rem, 2.2vw, 2rem);
+        font-stretch: 90%;
+        font-weight: 600;
+        gap: .4em;
+        letter-spacing: -.02em;
+        line-height: 1.05;
+
+        .lucide {
+            flex: 0 0 auto;
+            height: .8em;
+            stroke-width: 1.75;
+            translate: 0 .08em;
+            width: .8em;
+        }
+    }
+
+    &__item-text {
+        font-size: var(--font-size-l);
+    }
+
+    @include screen-min(s) {
+        &__list {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @include screen-min(m) {
+        // The title sits on the baseline of the first item title
+        align-items: baseline;
+        grid-template-columns: repeat(12, 1fr);
+
+        &__title {
+            grid-column: 1 / span 3;
+        }
+
+        &__list {
+            grid-column: 4 / -1;
+        }
+    }
+}

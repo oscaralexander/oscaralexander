@@ -2,10 +2,10 @@
   "minimum-stability": "dev",
   "prefer-stable": true,
   "require": {
-    "craftcms/ckeditor": "^5.9.0",
-    "craftcms/cms": "^5.11.5.1",
+    "craftcms/ckeditor": "^5.10.0",
+    "craftcms/cms": "^5.12.4",
     "nystudio107/craft-vite": "^5.0.2",
-    "stimmt/craft-mcp": "^v1.7.1",
+    "stimmt/craft-mcp": "^v2.0.1",
     "vlucas/phpdotenv": "^5.4.0"
   },
   "require-dev": {

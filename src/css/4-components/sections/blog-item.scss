@@ -1,6 +1,6 @@
 @use '@css/2-tools/mixins' as *;
 
-.blogItem {
+.blog-item {
     position: relative;
 
     &__image {
@@ -61,14 +61,14 @@
         display: flex;
         align-items: center;
         gap: var(--size-xs);
+    }
 
-        &-image {
-            height: 24px;
-            width: 24px;
-            border-radius: 50%;
-            object-fit: cover;
-            object-position: center;
-        }
+    &__author-image {
+        border-radius: 50%;
+        height: 24px;
+        object-fit: cover;
+        object-position: center;
+        width: 24px;
     }
 
     @include screen-max(m) {
@@ -102,11 +102,11 @@
         }
 
         &:hover {
-            .blogItem__image {
+            .blog-item__image {
                 transform: scale(1);
             }
 
-            .blogItem__title {
+            .blog-item__title {
                 a {
                     text-decoration-color: var(--color-text-lc);
                 }

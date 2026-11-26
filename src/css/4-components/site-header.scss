@@ -2,15 +2,19 @@
 
 /**
  * Fully transparent. White text in difference mode inverts whatever passes
- * underneath, so it stays legible over the pastel field (where it turns dark)
- * as well as over the black masthead and headings (where it stays white).
+ * underneath, so it stays legible over the white page (where it turns black)
+ * as well as over the black masthead and headings (where it turns white).
  */
 .site-header {
-    --color-link: #FFF;
-    --color-link-hover: rgba(255, 255, 255, .6);
+    // Black while mix-blend-mode is off; set back to #FFF when it returns
+    --site-header-color: #000;
+    --site-header-color-muted: rgb(from var(--site-header-color) r g b / .6);
+
+    --color-link: var(--site-header-color);
+    --color-link-hover: var(--site-header-color-muted);
 
     align-items: center;
-    color: #FFF;
+    color: var(--site-header-color);
     display: flex;
     font-size: var(--font-size-s);
     font-weight: 500;
@@ -18,7 +22,7 @@
     height: var(--site-header-height);
     inset: 0 0 auto;
     justify-content: space-between;
-    mix-blend-mode: difference;
+    // mix-blend-mode: difference;
     padding: 0 var(--gutter);
     position: fixed;
     z-index: 50;
@@ -31,12 +35,6 @@
         letter-spacing: -.01em;
         text-transform: uppercase;
         white-space: nowrap;
-
-        sup {
-            font-size: .5em;
-            margin-left: .1em;
-            vertical-align: super;
-        }
     }
 
     &__nav {
@@ -52,16 +50,16 @@
         list-style: none;
 
         a {
-            color: rgba(255, 255, 255, .6);
+            color: var(--site-header-color-muted);
 
             &:hover {
-                color: #FFF;
+                color: var(--site-header-color);
             }
         }
     }
 
     a:focus-visible {
-        outline-color: #FFF;
+        outline-color: var(--site-header-color);
     }
 }
 

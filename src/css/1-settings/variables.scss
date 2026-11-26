@@ -21,8 +21,10 @@ $sizes: (
 :root {
     --base-size: 16px;
 
-    --font-1: 'Uncut Sans', system-ui, sans-serif;
-    --font-2: 'Bricolage Grotesque', 'Uncut Sans', system-ui, sans-serif;
+    --font-1: 'Geist', system-ui, sans-serif;
+    --font-2: 'Archivo', 'Geist', system-ui, sans-serif;
+    // Archivo has a width axis: set a little condensed by default
+    --font-2-stretch: 87.5%;
     --letter-spacing: 0;
 
     // Font size
@@ -37,9 +39,9 @@ $sizes: (
     --font-size-4xl: 2.5rem;
 
     // Line heights
-    --line-height-s: 1.1;
+    --line-height-s: 1.15;
     --line-height-m: 1.25;
-    --line-height-l: 1.5;
+    --line-height-l: 1.6;
 
     // Layout sizing
     --gutter: 1.25rem;
@@ -58,31 +60,32 @@ $sizes: (
     --media-border-radius-l: 1rem;
 
     // Colors
-    --color-1: #3B2BFF; // Ultraviolet
-    --color-bg: #E4E5E1; // Concrete
-    --color-bg-tint: #ECEDEA;
+    --color-1: #228844;
+    --color-bg: #FFF;
+    --color-bg-tint: #ffe3e6;
 
-    --color-text: rgba(0, 0, 0, .78);
+    --color-text: #4a5565;
     --color-text-accent: var(--color-1);
     --color-text-hc: #000;
-    --color-text-lc: #55575A; // Graphite
+    --color-text-lc: #99a1af; // Graphite
 
     --color-border: rgba(0, 0, 0, .18);
     --color-border-hc: #000;
     --color-border-lc: rgba(0, 0, 0, .1);
 
+    --color-selection-bg: #ffe3e6;
+    --color-selection-text: #000;
+
     --color-link: var(--color-text-hc);
-    --color-link-hover: var(--color-1);
+    --color-link-hover: #229944;
 
     // Site header
     --site-header-height: 3.5rem;
 
-    // Masthead: the advance width of “OSCAR ALEXANDER®” in em, as set in
-    // masthead.scss. Re-measure when the type settings change.
-    --masthead-ratio: 6.07;
-
+    // Alerts
     --color-danger: #DD3300;
     --color-success: #009900;
+    --color-available: #22C55E;
 
     // Footer
     --footer-color-bg: rgb(22, 12, 44);
@@ -109,6 +112,7 @@ $sizes: (
     // H1
     --h1-color: var(--color-text-hc);
     --h1-font: var(--font-2);
+    --h1-stretch: var(--font-2-stretch);
     --h1-letter-spacing: 0;
     --h1-line-height: 1.25;
     --h1-size: var(--font-size-4xl);
@@ -119,6 +123,7 @@ $sizes: (
     // H2
     --h2-color: var(--color-text-hc);
     --h2-font: var(--font-2);
+    --h2-stretch: var(--font-2-stretch);
     --h2-letter-spacing: -.0125em;
     --h2-line-height: var(--line-height-m);
     --h2-size: var(--font-size-xxl);
@@ -176,6 +181,10 @@ $sizes: (
     --btn-primary-color-hover: #000;
     --btn-primary-border-color: transparent;
     --btn-primary-border-color-hover: transparent;
+
+    --btn-solid-bg-color: #000;
+    --btn-solid-bg-color-hover: var(--color-link-hover);
+    --btn-solid-color: #FFF;
 
     --btn-inverted-bg-color: rgba(255, 255, 255, .15);
     --btn-inverted-bg-color-hover: rgba(255, 255, 255, .25);

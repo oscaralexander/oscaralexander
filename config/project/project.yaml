@@ -1,4 +1,4 @@
-dateModified: 1792485799
+dateModified: 1795687260
 elementSources:
   craft\elements\Entry:
     -
@@ -35,18 +35,35 @@ email:
   fromEmail: mail@oscaralexander.com
   fromName: OSCARALEXANDER®
   transportType: craft\mail\transportadapters\Sendmail
+fs:
+  images:
+    hasUrls: true
+    name: Images
+    settings:
+      path: '@webroot/uploads/images'
+    type: craft\fs\Local
+    url: '@web/uploads/images'
 meta:
   __names__:
+    1b722b31-fbaf-4573-a171-a902cb890989: 'Ask item' # Ask item
     1f79f670-1a6e-4cc7-9da2-f488e49b606e: Services # Services
     2002d907-0587-4d07-af9c-c4efdccdf56d: 'Oscar Alexander' # Oscar Alexander
     5466ba2a-7a49-4c9f-94b0-b0dfd3200c42: 'Rich text' # Rich text
     42588d25-3a5e-4616-9d8c-04a5fb05bbb5: 'Oscar Alexander (NL)' # Oscar Alexander (NL)
     64999d27-64e3-491c-9bd8-37bd435d6bf4: Pages # Pages
+    a0ecb0de-fcb9-45c6-9b59-b2b00fc9f413: 'Ask me for' # Ask me for
+    a1d80f06-b4cd-4180-aa40-1e1b4514e4cd: SEO-titel # SEO-titel
     b0094cab-fe1e-4d43-a4ad-f4a8fa2ef22b: 'Oscar Alexander (EN)' # Oscar Alexander (EN)
     b2bd43eb-9b95-4aa6-985e-597df9c7388a: Home # Home
+    b85465ab-7509-44e0-a214-7b146b2e78f1: SEO-omschrijving # SEO-omschrijving
     be6b1015-d582-4a90-8ea4-350a0454d476: Home # Home
+    c4e7297d-d2ce-46e8-a44b-8a4bf6e1287d: Instellingen # Instellingen
     d2bf3eb2-950e-40e0-aae0-e6f1571c6455: Service # Service
+    d6b8ad08-5b6e-46f3-9611-cb326efa83d0: Images # Images
+    d9912765-c151-4ea2-b459-6d8dd1c32d79: Head-scripts # Head-scripts
+    e02506f6-338a-48a2-bd34-a494d0c615b0: Heading # Heading
     e4b03c43-1547-4163-bcff-dcdca91e0e35: Page # Page
+    f08ad308-9831-4279-bb9c-7a386d375e02: Photo # Photo
     f18a3485-9c13-487f-a3c6-ac7b4b83f8be: Icon # Icon
 plugins:
   ckeditor:
@@ -56,7 +73,7 @@ plugins:
   mcp:
     edition: lite
     enabled: true
-    schemaVersion: 1.6.0
+    schemaVersion: 2.0.1
   vite:
     edition: standard
     enabled: true
@@ -66,7 +83,7 @@ system:
   live: true
   name: 'Oscar Alexander'
   retryDuration: null
-  schemaVersion: 5.11.0.2
+  schemaVersion: 5.12.0.2
   timeZone: America/Los_Angeles
 users:
   allowPublicRegistration: false

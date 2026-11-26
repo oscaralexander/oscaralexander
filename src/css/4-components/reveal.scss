@@ -1,0 +1,36 @@
+@use '@css/2-tools/mixins' as *;
+
+// Scroll entrance.
+//
+// The hidden rest state is scoped to .is-reveal-ready, which Reveal puts on <html>
+// as it initialises. That ordering matters: content is visible by default, and
+// only becomes hideable once the script that will reveal it is definitely
+// running. A failed bundle, a blocked script or a stylesheet that lands after
+// the class has already been set can therefore never strand a section at
+// opacity 0 — the worst case is that it appears without animating.
+//
+// Only the way in is transitioned. Content already on screen at load (the
+// intro) was painted visible before the script ran; if hiding it were
+// transitioned too it would start fading out, reverse as soon as it was
+// revealed, and barely dip instead of arriving.
+.is-reveal-ready .js-reveal {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0);
+
+    &.is-revealed {
+        opacity: 1;
+        transform: none;
+        transition:
+            opacity var(--duration-l) ease,
+            transform var(--duration-l) cubic-bezier(.2, .8, .2, 1);
+        transition-delay: var(--reveal-delay, 0ms);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-reveal-ready .js-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

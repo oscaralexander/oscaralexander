@@ -1,40 +1,32 @@
-@keyframes textSplitChunk {
-    from {
-        opacity: 0;
-        transform: translate3d(0, 100%, 0);
-    }
+// Headline entrance, driven by TextSplit.js (GSAP SplitText). The words rise
+// 16px into focus from transparent and blurred; the script owns the animation, so
+// nothing here animates on its own. With JavaScript off, or
+// reduced motion on, the heading is simply visible.
+//
+// Split headings wrap with `pretty` rather than `balance`: balance re-flows
+// the text whenever its container changes, which fights SplitText's own line
+// detection. Keep them block-level and full width for the same reason.
+.js-text-split {
+    text-wrap: pretty;
+    width: 100%;
+}
 
+// The split waits for the web fonts, so a heading in view on load would show
+// in full and then drop out of sight before rising. Keep it hidden until the
+// split is in place, with a fallback in case the script never gets that far.
+@keyframes text-split-fallback {
     to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
+        visibility: visible;
     }
 }
 
-.textSplit {
-    --duration: 1s;
-
-    .word {
-        --word-index: 0;
-        display: inline-block;
-        overflow: hidden;
-        vertical-align: bottom;
-        white-space: nowrap;
-
-        span {
-            display: inline-block;
-            will-change: opacity, transform;
-        }
-
-        &::after {
-            content: ' ';
-            white-space: pre;
-        }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .js-text-split:not(.is-text-split-ready) {
+        animation: text-split-fallback 0s 2s forwards;
+        visibility: hidden;
     }
+}
 
-    &.is-textSplitVisible {
-        .word > span {
-            animation: textSplitChunk var(--duration) cubic-bezier(0.5, 0, 0.25, 1) both;
-            animation-delay: calc(250ms * (var(--word-index) / var(--num-words)));
-        }
-    }
+.text-split__word {
+    display: inline-block;
 }

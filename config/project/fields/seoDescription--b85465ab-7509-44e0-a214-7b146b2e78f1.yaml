@@ -1,0 +1,16 @@
+columnSuffix: null
+handle: seoDescription
+instructions: 'Korte omschrijving voor zoekresultaten. Houd het tussen ~120 en 160 tekens.'
+name: SEO-omschrijving
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 3
+  multiline: true
+  placeholder: null
+  uiMode: normal
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\PlainText

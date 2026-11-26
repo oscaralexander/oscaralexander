@@ -27,12 +27,46 @@
 {%- set canonicalUrl = localizations|filter(l => l.site.id == currentSite.id)|map(l => l.url)|first -%}
 {%- set alternates = localizations|filter(l => l.url) -%}
 {%- set defaultAlternate = alternates|filter(l => l.site.primary)|first -%}
+
+{#-
+    SEO: the entry's own SEO fields win. Without them the title falls back to
+    the template's title block, then to "<entry title> – Oscar Alexander".
+-#}
+{%- set fallbackTitle = block('title') is defined and block('title')|trim
+    ? block('title')|trim
+    : (pageEntry ? pageEntry.title ~ ' – ' : '') ~ 'Oscar Alexander' -%}
+{%- set seoTitle = (pageEntry.seoTitle ?? null) ?: fallbackTitle -%}
+{%- set seoDescription = (pageEntry.seoDescription ?? null)|trim -%}
+{%- set ogImage = settings.ogImage.one() ?? null -%}
 <!DOCTYPE html>
 <html lang="{{ currentSite.language }}" dir="ltr">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>{% block title %}{% endblock %}</title>
+        <title>{{ seoTitle }}</title>
+        {% if seoDescription %}
+            <meta name="description" content="{{ seoDescription }}">
+        {% endif %}
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Oscar Alexander">
+        <meta property="og:title" content="{{ seoTitle }}">
+        {% if seoDescription %}
+            <meta property="og:description" content="{{ seoDescription }}">
+        {% endif %}
+        {% if canonicalUrl %}
+            <meta property="og:url" content="{{ canonicalUrl }}">
+        {% endif %}
+        {% if ogImage %}
+            {%- set ogTransform = { width: 1200, height: 630, mode: 'crop', format: 'jpg' } -%}
+            {#- Generated now: crawlers don't reliably follow Craft's deferred transform URL -#}
+            <meta property="og:image" content="{{ ogImage.getUrl(ogTransform, true) }}">
+            <meta property="og:image:width" content="1200">
+            <meta property="og:image:height" content="630">
+            {% if ogImage.alt %}
+                <meta property="og:image:alt" content="{{ ogImage.alt }}">
+            {% endif %}
+            <meta name="twitter:card" content="summary_large_image">
+        {% endif %}
         {% if canonicalUrl %}
             <link rel="canonical" href="{{ canonicalUrl }}">
         {% endif %}
@@ -43,16 +77,14 @@
             <link rel="alternate" hreflang="x-default" href="{{ defaultAlternate.url }}">
         {% endif %}
         {{ craft.vite.script('src/js/index.js', false, { 'defer': true }) }}
+        {#- Entered by an admin in Globals → Instellingen, output as is -#}
+        {{ (settings.headScripts ?? '')|raw }}
     </head>
     <body>
-        <div class="backdrop js-glow" aria-hidden="true">
-            <div class="backdrop__glow"></div>
-            <canvas class="backdrop__glowCanvas js-glowCanvas"></canvas>
-        </div>
         {%- set isHome = pageEntry and pageEntry.section.handle == 'home' -%}
         {%- set name = 'Oscar Alexander' -%}
         <header class="site-header">
-            <a href="{{ siteUrl() }}" class="site-header__logo">{{ name }}<sup aria-hidden="true">®</sup></a>
+            <a href="{{ siteUrl() }}" class="site-header__logo">{{ name }}</a>
             <div class="site-header__nav">
                 <nav aria-label="{{ 'Language'|t }}">
                     <ul class="site-header__langs">
@@ -71,8 +103,13 @@
             </div>
         </header>
         <div class="masthead">
-            {%- tag isHome ? 'h1' : 'p' with { class: 'masthead__name' } -%}
-                {{ name }}<span class="masthead__mark" aria-hidden="true">®</span>
+            {%- tag isHome ? 'h1' : 'p' with { class: 'masthead__name js-reveal' } -%}
+                {{- svg('@webroot/assets/img/oscar-alexander.svg')|attr({
+                    class: 'masthead__logo',
+                    id: null,
+                    role: 'img',
+                    'aria-label': name,
+                }) -}}
             {%- endtag -%}
         </div>
         {% block hero %}{% endblock %}
@@ -81,9 +118,9 @@
         </main>
         <section class="contact" id="contact" aria-labelledby="contact-title">
             <h2 class="contact__title" id="contact-title">{{ 'Have a project in mind?'|t }}</h2>
-            <div class="contact__links">
-                <a class="contact__link" href="mailto:mail@oscaralexander.com">mail@oscaralexander.com</a>
-                <div class="contact__phone">
+            <div class="contact__links" data-reveal-group>
+                <a class="contact__link js-reveal" href="mailto:mail@oscaralexander.com">mail@oscaralexander.com</a>
+                <div class="contact__phone js-reveal">
                     <a class="contact__link" href="tel:+31647092525">06 47 09 25 25</a>
                     <a class="contact__whatsapp" href="https://wa.me/31647092525" aria-label="{{ 'Message me on WhatsApp'|t }}">
                         {{- svg('@root/src/icons/whatsapp.svg')|attr({ 'aria-hidden': 'true' }) -}}
