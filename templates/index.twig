@@ -25,55 +25,76 @@
             {% endfor %}
         </ul>
         <div class="intro__cta js-reveal">
-            <a class="btn btn--solid" href="#contact">
-                <span class="btn__label">
-                    <span>{{ 'Get in touch'|t }}</span>
-                    <span aria-hidden="true">{{ 'Get in touch'|t }}</span>
+            <button class="btn btn--solid js-popout" type="button" popovertarget="contact-popout" data-popout-align="left">
+                <span class="roll-label">
+                    <span class="roll-label__text">{{ 'Get in touch'|t }}</span>
+                    <span class="roll-label__text" aria-hidden="true">{{ 'Get in touch'|t }}</span>
                 </span>
-            </a>
+            </button>
             <p class="availability">
                 <span class="availability__dot" aria-hidden="true"></span>
                 {{ 'Available for work'|t }}
             </p>
         </div>
     </div>
-    {#- Temporary images from web/temp, to be replaced by Craft assets -#}
-    {% set showcaseRows = [
-        ['first-home', 'pr-co-3d', 'zuivere-koffie-ads', 'alfred-surgery-brand-guide-06', 'keiforum', 'pr-co-visual-language-1', 'nhogirl', 'zuivere-koffie-logo'],
-        ['timberlab-light-planner', 'alfred-surgery-brand-guide-20', 'pr-co-icons', 'nhogirl-cart', 'zuivere-koffie-cup', 'alfred-surgery-brand-guide-21', 'pr-co-logo', 'pr-co-visual-language-2'],
-    ] %}
-    <section class="showcase js-showcase" aria-label="{{ 'Selected work'|t }}">
-        <div class="showcase__stage js-showcase-stage">
-            {% for row in showcaseRows %}
-                <div class="showcase__ticker ticker js-ticker" data-ticker-direction="{{ loop.first ? 'left' : 'right' }}">
-                    <div class="ticker__inner js-ticker-inner">
-                        {% for image in row %}
-                            <div class="ticker__item showcase__item">
-                                <img class="showcase__image" src="/temp/portfolio/{{ image }}.webp" alt="" width="1280" height="720" decoding="async">
-                            </div>
-                        {% endfor %}
+    {#- Two rows of work, set in the Showcase tab of the home entry -#}
+    {%- set showcaseRows = [
+        { images: entry.showcaseLeft.all(), direction: 'left' },
+        { images: entry.showcaseRight.all(), direction: 'right' },
+    ]|filter(row => row.images|length) -%}
+    {%- set showcaseTransform = { width: 1280, height: 720, mode: 'crop', format: 'webp' } -%}
+    {% if showcaseRows|length %}
+        <section class="showcase js-showcase" aria-label="{{ 'Selected work'|t }}">
+            <div class="showcase__stage js-showcase-stage">
+                {% for row in showcaseRows %}
+                    <div class="showcase__ticker ticker js-ticker" data-ticker-direction="{{ row.direction }}">
+                        <div class="ticker__inner js-ticker-inner">
+                            {% for image in row.images %}
+                                <div class="ticker__item showcase__item">
+                                    {#- 85vw wide below s, then 34vw between 15rem and 38rem: see showcase.scss -#}
+                                    <img
+                                        class="showcase__image"
+                                        src="{{ image.getUrl(showcaseTransform) }}"
+                                        srcset="{{ image.getUrl(showcaseTransform|merge({ width: 640, height: 360 })) }} 640w, {{ image.getUrl(showcaseTransform) }} 1280w"
+                                        sizes="(max-width: 767px) 85vw, (min-width: 1788px) 608px, 34vw"
+                                        alt="{{ image.alt }}"
+                                        width="1280"
+                                        height="720"
+                                        decoding="async"
+                                    >
+                                </div>
+                            {% endfor %}
+                        </div>
                     </div>
-                </div>
-            {% endfor %}
-        </div>
-    </section>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
 {% endblock %}
 
 {% block content %}
     <section class="services" aria-labelledby="services-title">
         <h2 class="services__title" id="services-title">{{ 'What I do'|t }}</h2>
-        <ul class="services__list">
+        {#- An accordion below m (1024px), all open from there up: see Accordion.js -#}
+        <ul class="services__list js-accordion" data-accordion-media="(max-width: 1023px)">
             {% for service in craft.entries.section('services').all() %}
                 <li class="service js-reveal">
-                    <h3 class="service__title">
-                        {% if service.lucideIcon %}
-                            <i data-lucide="{{ service.lucideIcon }}" aria-hidden="true"></i>
-                        {% endif %}
-                        {{ service.title }}
-                    </h3>
-                    <div class="service__text rich-text">
-                        {{ service.intro }}
-                    </div>
+                    <details class="service__details js-accordion-item"{{ loop.first ? ' open' }}>
+                        <summary class="service__summary">
+                            <h3 class="service__title">
+                                {% if service.lucideIcon %}
+                                    <i data-lucide="{{ service.lucideIcon }}" aria-hidden="true"></i>
+                                {% endif %}
+                                {{ service.title }}
+                            </h3>
+                            <i class="service__marker" data-lucide="chevron-down" aria-hidden="true"></i>
+                        </summary>
+                        <div class="service__content js-accordion-item-content">
+                            <div class="service__text rich-text">
+                                {{ service.intro }}
+                            </div>
+                        </div>
+                    </details>
                 </li>
             {% endfor %}
         </ul>
@@ -118,7 +139,7 @@
             <h2 class="about__title" id="about-title">{{ entry.aboutTitle ?: 'About me'|t }}</h2>
             <div class="about__media">
                 <div class="about__track">
-                    <div class="about__parallax js-parallax">
+                    <div class="about__parallax">
                         <img
                             class="about__photo js-reveal"
                             src="{{ aboutImage.src }}"
@@ -130,6 +151,17 @@
                             decoding="async"
                         >
                     </div>
+                </div>
+                <div class="about__sticker-layer">
+                    <img
+                        class="about__sticker js-reveal"
+                        src="/assets/img/sticker.png"
+                        width="404"
+                        height="286"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                    >
                 </div>
             </div>
             <div class="about__text rich-text js-reveal">

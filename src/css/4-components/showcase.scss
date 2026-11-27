@@ -1,10 +1,13 @@
+@use '@css/2-tools/mixins' as *;
+
 /**
  * Two tickers running in opposite directions, tilted back as one plane so the
  * rows recede into the page.
  */
 .showcase {
     --showcase-gap: clamp(.5rem, 1.25vw, 1.25rem);
-    --showcase-item-width: clamp(15rem, 34vw, 38rem);
+    // Most of the screen width on mobile, a third of it from s up
+    --showcase-item-width: 85vw;
 
     background: var(--color-bg-tint);
     overflow: clip;
@@ -34,5 +37,9 @@
             object-fit: cover;
             width: 100%;
         }
+    }
+
+    @include screen-min(s) {
+        --showcase-item-width: clamp(15rem, 34vw, 38rem);
     }
 }

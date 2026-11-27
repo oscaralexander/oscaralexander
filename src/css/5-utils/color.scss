@@ -1,15 +1,13 @@
-.u-color {
-    &-text {
-        &-accent {
-            color: var(--color-text-accent);
-        }
+.u-text-color {
+    &-accent {
+        color: var(--color-text-accent);
+    }
 
-        &-hc {
-            color: var(--color-text-hc);
-        }
+    &-hc {
+        color: var(--color-text-hc);
+    }
 
-        &-lc {
-            color: var(--color-text-lc);
-        }
+    &-lc {
+        color: var(--color-text-lc);
     }
 }

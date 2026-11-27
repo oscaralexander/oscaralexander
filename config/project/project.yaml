@@ -1,4 +1,4 @@
-dateModified: 1795687260
+dateModified: 1795768913
 elementSources:
   craft\elements\Entry:
     -
@@ -43,6 +43,15 @@ fs:
       path: '@webroot/uploads/images'
     type: craft\fs\Local
     url: '@web/uploads/images'
+mcp:
+  authorizationRoute: /admin/mcp/auth
+  enabled: true
+  publicAllowDrafts: false
+  publicAllowInactive: false
+  publicAllowRevisions: false
+  publicEnabled: false
+  publicRoute: /mcp
+  route: /admin/mcp
 meta:
   __names__:
     1b722b31-fbaf-4573-a171-a902cb890989: 'Ask item' # Ask item

@@ -1,10 +1,27 @@
 @use '@css/2-tools/mixins' as *;
 
+/**
+ * One service. Below m it is an accordion item: a native <details> that
+ * Accordion.js animates. From m up every item is open and the summary inert
+ * (see the `data-accordion-media` query in index.twig), so it reads as plain
+ * content: title above the text, and beside it from l.
+ */
 .service {
     border-top: 1px solid var(--color-border-hc);
-    display: grid;
-    gap: var(--size-m) var(--gutter);
-    padding: var(--size-l) 0 var(--size-xxl);
+
+    &__summary {
+        align-items: center;
+        cursor: pointer;
+        display: flex;
+        gap: var(--size-m);
+        justify-content: space-between;
+        list-style: none;
+        padding: var(--size-l) 0;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+    }
 
     &__title {
         align-items: baseline;
@@ -26,12 +43,76 @@
         }
     }
 
+    &__marker {
+        color: var(--color-text-hc);
+        flex: 0 0 auto;
+        height: 1.5rem;
+        stroke-width: 1.5;
+        transition: transform var(--duration-m) cubic-bezier(.2, .8, .2, 1);
+        width: 1.5rem;
+    }
+
+    // Turns back as soon as the close animation starts, not when it ends
+    &__details[open]:not([data-closing]) &__marker {
+        transform: rotate(180deg);
+    }
+
+    &__content {
+        overflow: hidden;
+    }
+
     &__text {
-        font-size: var(--font-size-l);
+        font-size: var(--font-size-m);
         max-width: 34em;
+        padding-bottom: var(--size-xl);
+    }
+
+    @include screen-min(s) {
+        &__text {
+            font-size: var(--font-size-l);
+        }
+    }
+
+    @include screen-min(m) {
+        padding: var(--size-l) 0 var(--size-xxl);
+
+        &:first-child {
+            border-top: none;
+        }
+
+        &__details {
+            display: grid;
+            gap: var(--size-m) var(--gutter);
+
+            // Shown before Accordion.js has opened the items, too
+            &::details-content {
+                content-visibility: visible;
+            }
+        }
+
+        &__summary {
+            align-self: start;
+            cursor: default;
+            padding: 0;
+            pointer-events: none;
+        }
+
+        &__marker {
+            display: none;
+        }
+
+        &__content {
+            overflow: visible;
+        }
+
+        &__text {
+            padding-bottom: 0;
+        }
     }
 
     @include screen-min(l) {
-        grid-template-columns: 1fr 1fr;
+        &__details {
+            grid-template-columns: 1fr 1fr;
+        }
     }
 }

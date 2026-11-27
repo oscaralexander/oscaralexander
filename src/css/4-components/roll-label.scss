@@ -1,0 +1,31 @@
+/**
+ * Two copies of a label stacked in a one-line window; when the link or button
+ * around it is hovered (or focused by keyboard) both roll up, so the second
+ * replaces the first. The line is a little taller than the type, so
+ * descenders aren't clipped by the window.
+ *
+ *   <span class="roll-label">
+ *       <span class="roll-label__text">Label</span>
+ *       <span class="roll-label__text" aria-hidden="true">Label</span>
+ *   </span>
+ */
+.roll-label {
+    display: inline-block;
+    height: 1.25em;
+    line-height: 1.25;
+    overflow: hidden;
+    vertical-align: top;
+
+    &__text {
+        display: block;
+        transition: transform var(--duration-m);
+
+        :is(a, button):is(:hover, :focus-visible) & {
+            transform: translateY(-100%);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+}

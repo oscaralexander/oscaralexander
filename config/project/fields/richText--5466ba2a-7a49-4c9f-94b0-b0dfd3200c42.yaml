@@ -8,7 +8,7 @@ settings:
   availableTransforms: ''
   availableVolumes: ''
   characterLimit: null
-  css: null
+  css: '.u-text-color-lc { color: #99a1af; }'
   cssFile: null
   defaultTransform: null
   defaultUploadLocationSubpath: null
@@ -21,7 +21,7 @@ settings:
   imageMode: img
   js: null
   jsFile: null
-  options: null
+  options: "{\n  \"style\": {\n    \"definitions\": [\n      { \"name\": \"Lichte tekst\", \"element\": \"span\", \"classes\": [\"u-text-color-lc\"] }\n    ]\n  },\n  \"htmlSupport\": {\n    \"allow\": [\n      { \"name\": \"span\", \"classes\": [\"u-text-color-lc\"] }\n    ]\n  }\n}"
   parseEmbeds: false
   purifierConfig: null
   purifyHtml: true
@@ -37,6 +37,8 @@ settings:
     - italic
     - link
     - bulletedList
+    - '|'
+    - style
   wordLimit: null
 translationKeyFormat: null
 translationMethod: language

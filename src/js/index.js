@@ -4,7 +4,7 @@ import App from '@js/App';
 import Accordion from '@js/components/Accordion';
 import Equinox from '@js/components/Equinox';
 import Nav from '@js/components/Nav';
-import Parallax from '@js/components/Parallax';
+import Popout from '@js/components/Popout';
 import Reveal from '@js/components/Reveal';
 import Showcase from '@js/components/Showcase';
 import TextSplit from '@js/components/TextSplit';
@@ -15,7 +15,7 @@ const start = () => {
         accordion: Accordion,
         equinox: Equinox,
         nav: Nav,
-        parallax: Parallax,
+        popout: Popout,
         reveal: Reveal,
         showcase: Showcase,
         textSplit: TextSplit,

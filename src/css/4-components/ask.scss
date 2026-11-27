@@ -52,12 +52,16 @@
     }
 
     &__item-text {
-        font-size: var(--font-size-l);
+        font-size: var(--font-size-m);
     }
 
     @include screen-min(s) {
         &__list {
             grid-template-columns: repeat(3, 1fr);
+        }
+
+        &__item-text {
+            font-size: var(--font-size-l);
         }
     }
 

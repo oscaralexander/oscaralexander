@@ -1,5 +1,13 @@
 {%- import _self as layout -%}
 
+{#- A label that rolls to a copy of itself on hover: see roll-label.scss -#}
+{%- macro rollLabel(text) -%}
+    <span class="roll-label">
+        <span class="roll-label__text">{{ text }}</span>
+        <span class="roll-label__text" aria-hidden="true">{{ text }}</span>
+    </span>
+{%- endmacro -%}
+
 {#- The URL of the current page within a given site, or empty when it has no counterpart there -#}
 {%- macro siteVersionUrl(site, pageEntry) -%}
     {%- if pageEntry -%}
@@ -93,13 +101,13 @@
                                 {% if localization.site.id == currentSite.id %}
                                     <span lang="{{ language }}" aria-current="true">{{ language|split('-')|first|upper }}</span>
                                 {% else %}
-                                    <a href="{{ localization.url ?: localization.site.baseUrl }}" lang="{{ language }}" hreflang="{{ language }}">{{ language|split('-')|first|upper }}</a>
+                                    <a href="{{ localization.url ?: localization.site.baseUrl }}" lang="{{ language }}" hreflang="{{ language }}">{{ layout.rollLabel(language|split('-')|first|upper) }}</a>
                                 {% endif %}
                             </li>
                         {% endfor %}
                     </ul>
                 </nav>
-                <a href="#contact">{{ 'Contact'|t }}</a>
+                <button class="site-header__contact js-popout" type="button" popovertarget="contact-popout" data-popout-align="right">{{ layout.rollLabel('Contact'|t) }}</button>
             </div>
         </header>
         <div class="masthead">
@@ -128,6 +136,29 @@
                 </div>
             </div>
         </section>
+        {#- Opened by every .js-popout with popovertarget="contact-popout": see Popout.js -#}
+        <div class="popout" id="contact-popout" popover>
+            <ul class="popout__list">
+                <li>
+                    <a class="popout__item" href="mailto:mail@oscaralexander.com">
+                        <i class="popout__icon" data-lucide="mail" aria-hidden="true"></i>
+                        mail@oscaralexander.com
+                    </a>
+                </li>
+                <li>
+                    <a class="popout__item" href="tel:+31647092525">
+                        <i class="popout__icon" data-lucide="phone" aria-hidden="true"></i>
+                        06 47 09 25 25
+                    </a>
+                </li>
+                <li>
+                    <a class="popout__item" href="https://wa.me/31647092525">
+                        {{- svg('@root/src/icons/whatsapp.svg')|attr({ class: 'popout__icon popout__icon--filled', 'aria-hidden': 'true' }) -}}
+                        WhatsApp
+                    </a>
+                </li>
+            </ul>
+        </div>
         <footer class="site-footer">
             <p>© {{ now|date('Y') }} {{ name|upper }}</p>
             <p>{{ 'Brand & digital design, full-stack development'|t }}</p>

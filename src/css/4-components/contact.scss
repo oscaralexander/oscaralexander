@@ -30,7 +30,6 @@
     &__whatsapp {
         display: block;
         position: relative;
-        transition: color var(--duration-m);
 
         // A comfortable tap target on small screens, where the icon is tiny
         &::after {
@@ -55,6 +54,5 @@
         line-height: 1;
         overflow-wrap: anywhere;
         text-decoration-line: none;
-        transition: color var(--duration-m);
     }
 }

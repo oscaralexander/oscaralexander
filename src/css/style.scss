@@ -17,7 +17,6 @@
 /**
  * 4. Components
  */
-@use '@css/4-components/sections/accordion-item';
 @use '@css/4-components/sections/blog-item';
 @use '@css/4-components/sections/card';
 @use '@css/4-components/sections/column';
@@ -53,7 +52,9 @@
 @use '@css/4-components/meta';
 @use '@css/4-components/page';
 @use '@css/4-components/pagination';
+@use '@css/4-components/popout';
 @use '@css/4-components/rich-text';
+@use '@css/4-components/roll-label';
 @use '@css/4-components/section';
 @use '@css/4-components/text-split';
 @use '@css/4-components/reveal';

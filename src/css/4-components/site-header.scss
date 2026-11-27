@@ -44,17 +44,27 @@
         margin-left: auto;
     }
 
+    // A button (it opens the contact popout) that looks like the other links.
+    // Hover only rolls the label (see roll-label.scss), the colour stays.
+    &__contact {
+        color: var(--site-header-color);
+
+        &:focus-visible {
+            border-radius: .125em;
+            outline: 2px solid var(--site-header-color);
+            outline-offset: 3px;
+        }
+    }
+
     &__langs {
         display: flex;
         gap: .75em;
         list-style: none;
 
-        a {
+        // The other languages stay muted on hover too
+        a,
+        a:hover {
             color: var(--site-header-color-muted);
-
-            &:hover {
-                color: var(--site-header-color);
-            }
         }
     }
 

@@ -1,0 +1,91 @@
+/**
+ * A small menu in a popover (Popover API), placed against its trigger by
+ * Popout.js: above it where there is room, below it otherwise. As wide as its
+ * widest item. Fades and slides in from the trigger's side, out the same way.
+ */
+.popout {
+    // In px: Popout.js reads it as a number
+    --popout-offset: 8px;
+    --popout-shift: .5rem;
+
+    background: var(--color-bg);
+    border: none;
+    border-radius: var(--border-radius-m);
+    box-shadow:
+        0 .25rem 1rem rgba(0, 0, 0, .08),
+        0 1rem 3rem -1rem rgba(0, 0, 0, .2);
+    color: var(--color-text-hc);
+    inset: auto;
+    margin: 0;
+    opacity: 0;
+    overflow: visible;
+    padding: .25rem;
+    position: fixed;
+    transition:
+        display var(--duration-s) allow-discrete,
+        opacity var(--duration-s) ease-out,
+        overlay var(--duration-s) allow-discrete,
+        translate var(--duration-s) ease-out;
+    translate: 0 var(--popout-shift);
+    width: max-content;
+
+    &.is-below {
+        --popout-shift: -.5rem;
+    }
+
+    &:popover-open {
+        opacity: 1;
+        translate: 0 0;
+
+        @starting-style {
+            opacity: 0;
+            translate: 0 var(--popout-shift);
+        }
+    }
+
+    &__list {
+        list-style: none;
+    }
+
+    &__item {
+        align-items: center;
+        border-radius: var(--border-radius-s);
+        color: var(--color-text-hc);
+        display: flex;
+        font-size: var(--font-size-m);
+        font-weight: 500;
+        gap: .75em;
+        padding: .75em 1em;
+        transition: background var(--duration-s);
+        white-space: nowrap;
+
+        &:hover,
+        &:focus-visible {
+            background: var(--color-bg-tint);
+            color: var(--color-text-hc);
+        }
+
+        &:focus-visible {
+            outline: none;
+        }
+    }
+
+    &__icon {
+        flex: 0 0 auto;
+        height: 1.25em;
+        width: 1.25em;
+
+        &--filled {
+            fill: currentColor;
+            stroke: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        --popout-shift: 0;
+
+        &.is-below {
+            --popout-shift: 0;
+        }
+    }
+}

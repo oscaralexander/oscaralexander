@@ -9,15 +9,15 @@
         font-stretch: var(--font-2-stretch);
         font-size: clamp(2rem, 5.2vw, 5rem);
         font-weight: 400;
-        letter-spacing: -.025em;
+        letter-spacing: -.015em;
         line-height: var(--line-height-s);
         max-width: 15em;
     }
 
     &__tools {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--size-m) var(--size-xl);
+        display: grid;
+        gap: var(--size-m) 0;
+        grid-template-columns: repeat(2, 1fr);
         list-style: none;
         margin-top: clamp(2rem, 4vw, 3.5rem);
     }
@@ -26,7 +26,7 @@
         align-items: center;
         color: var(--color-text-hc);
         display: flex;
-        font-size: var(--font-size-l);
+        font-size: var(--font-size-m);
         font-weight: 500;
         gap: .5em;
     }
@@ -43,5 +43,17 @@
         flex: 0 0 auto;
         height: 1.5em;
         width: 1.5em;
+    }
+
+    @include screen-min(s) {
+        &__tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--size-m) var(--size-xl);
+        }
+
+        &__tool {
+            font-size: var(--font-size-l);
+        }
     }
 }

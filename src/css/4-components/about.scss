@@ -2,8 +2,8 @@
 
 /**
  * Bio beside a portrait (3:4). From m up the photo sets the height of the row,
- * the text is centred beside it, and the photo drifts against the scroll (see
- * the end of this file).
+ * the text is centred beside it, and the photo drifts against the scroll while
+ * a name sticker on top of it drifts at half its pace (see the end of this file).
  */
 .about {
     display: grid;
@@ -34,9 +34,20 @@
         width: 100%;
     }
 
+    // Desktop only
+    &__sticker-layer {
+        display: none;
+    }
+
     &__text {
-        font-size: var(--font-size-l);
+        font-size: var(--font-size-m);
         max-width: 34em;
+    }
+
+    @include screen-min(s) {
+        &__text {
+            font-size: var(--font-size-l);
+        }
     }
 
     // The photo spans three rows; the title and the text share the middle
@@ -59,6 +70,9 @@
             grid-column: 4 / span 4;
             grid-row: 1 / -1;
             max-width: 400px;
+            position: relative;
+            // Lets the sticker, outside the track, use the photo's timeline
+            timeline-scope: --about-photo;
             width: 100%;
         }
 
@@ -74,9 +88,35 @@
 
         &__parallax {
             position: relative;
-            translate: 0 var(--parallax-y, 0px);
             will-change: translate;
             z-index: 1;
+        }
+
+        // A layer exactly the size of the photo, so the sticker's position
+        // and the parallax shift are both percentages of the photo
+        &__sticker-layer {
+            display: block;
+            inset: 0;
+            pointer-events: none;
+            position: absolute;
+            will-change: translate;
+            z-index: 2;
+        }
+
+        // Over the photo's top left corner, partly outside it, on the side
+        // away from the text
+        &__sticker {
+            border-radius: 1rem;
+            box-shadow:
+                0 .5rem 1rem rgba(0, 0, 0, .06),
+                0 1.25rem 3rem -.5rem rgba(0, 0, 0, .18);
+            display: block;
+            height: auto;
+            left: -25.5%;
+            position: absolute;
+            rotate: -5deg;
+            top: 9%;
+            width: 52%;
         }
 
         &__text {
@@ -93,11 +133,15 @@
  * enters at the bottom of the viewport) to as far down (as it leaves at the
  * top), and so sits exactly in place at the middle.
  *
+ * The sticker's layer, the photo's size, follows the same timeline with half
+ * the shift, so it travels half as far and slides across the photo.
+ *
  * Run by the browser on the compositor, so it stays in step with the scroll.
- * Without scroll-driven animations, Parallax.js sets --parallax-y instead.
+ * Without scroll-driven animations both simply stay in place.
  */
 .about {
     --parallax-shift: .125;
+    --sticker-shift: calc(var(--parallax-shift) * .5);
 }
 
 @keyframes about-parallax {
@@ -110,11 +154,26 @@
     }
 }
 
+@keyframes about-sticker {
+    from {
+        translate: 0 calc(var(--sticker-shift) * -100%);
+    }
+
+    to {
+        translate: 0 calc(var(--sticker-shift) * 100%);
+    }
+}
+
 @supports (animation-timeline: view()) {
     @include screen-min(m) {
         @media (prefers-reduced-motion: no-preference) {
             .about__parallax {
                 animation: about-parallax linear both;
+                animation-timeline: --about-photo;
+            }
+
+            .about__sticker-layer {
+                animation: about-sticker linear both;
                 animation-timeline: --about-photo;
             }
         }
