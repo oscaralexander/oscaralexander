@@ -64,7 +64,7 @@ fieldLayouts:
             editCondition: null
             elementCondition: null
             elementEditCondition: null
-            fieldUid: 707c318d-e7bd-4628-a331-cbaa73cc250e # Images
+            fieldUid: 707c318d-e7bd-4628-a331-cbaa73cc250e
             handle: showcaseLeft
             instructions: 'Liggend, 16:9'
             label: 'Rij 1 (loopt naar links)'
@@ -81,7 +81,7 @@ fieldLayouts:
             editCondition: null
             elementCondition: null
             elementEditCondition: null
-            fieldUid: 707c318d-e7bd-4628-a331-cbaa73cc250e # Images
+            fieldUid: 707c318d-e7bd-4628-a331-cbaa73cc250e
             handle: showcaseRight
             instructions: 'Liggend, 16:9'
             label: 'Rij 2 (loopt naar rechts)'

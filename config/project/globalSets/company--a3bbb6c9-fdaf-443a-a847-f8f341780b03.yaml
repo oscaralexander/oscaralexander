@@ -1,0 +1,82 @@
+fieldLayouts:
+  d0bd7be1-21f2-4af9-bf4b-0b257e1edeca:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e4b4344f-cab2-4b3e-9f7e-51e786bd899d # Adres
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 653c0c1a-57fa-464a-9d72-fa3a067e364b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 20098816-3c2d-4291-b58d-e570522ebdcc # E-mail
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 526d200a-640e-4e60-9dba-7b6bc4eadc0b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 407d67f1-f888-4a4b-932f-7a72c790027c # Telefoon
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8fad1764-26fc-4ed2-992d-8360705940b9
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d9374813-0888-4d56-974a-fe08696d5086 # KvK-nummer
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5bd39ecb-861b-4031-8189-18ead18af9a6
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhoud
+        uid: 10b24c7a-35b3-4c3f-857c-5a904ea1c8ba
+        userCondition: null
+    thumbFieldKey: null
+handle: company
+name: Company
+sortOrder: 2

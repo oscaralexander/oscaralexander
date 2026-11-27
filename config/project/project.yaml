@@ -1,4 +1,4 @@
-dateModified: 1795768913
+dateModified: 1795780234
 elementSources:
   craft\elements\Entry:
     -
@@ -56,12 +56,15 @@ meta:
   __names__:
     1b722b31-fbaf-4573-a171-a902cb890989: 'Ask item' # Ask item
     1f79f670-1a6e-4cc7-9da2-f488e49b606e: Services # Services
+    407d67f1-f888-4a4b-932f-7a72c790027c: Telefoon # Telefoon
     2002d907-0587-4d07-af9c-c4efdccdf56d: 'Oscar Alexander' # Oscar Alexander
     5466ba2a-7a49-4c9f-94b0-b0dfd3200c42: 'Rich text' # Rich text
     42588d25-3a5e-4616-9d8c-04a5fb05bbb5: 'Oscar Alexander (NL)' # Oscar Alexander (NL)
     64999d27-64e3-491c-9bd8-37bd435d6bf4: Pages # Pages
+    20098816-3c2d-4291-b58d-e570522ebdcc: E-mail # E-mail
     a0ecb0de-fcb9-45c6-9b59-b2b00fc9f413: 'Ask me for' # Ask me for
     a1d80f06-b4cd-4180-aa40-1e1b4514e4cd: SEO-titel # SEO-titel
+    a3bbb6c9-fdaf-443a-a847-f8f341780b03: Company # Company
     b0094cab-fe1e-4d43-a4ad-f4a8fa2ef22b: 'Oscar Alexander (EN)' # Oscar Alexander (EN)
     b2bd43eb-9b95-4aa6-985e-597df9c7388a: Home # Home
     b85465ab-7509-44e0-a214-7b146b2e78f1: SEO-omschrijving # SEO-omschrijving
@@ -69,9 +72,11 @@ meta:
     c4e7297d-d2ce-46e8-a44b-8a4bf6e1287d: Instellingen # Instellingen
     d2bf3eb2-950e-40e0-aae0-e6f1571c6455: Service # Service
     d6b8ad08-5b6e-46f3-9611-cb326efa83d0: Images # Images
+    d9374813-0888-4d56-974a-fe08696d5086: KvK-nummer # KvK-nummer
     d9912765-c151-4ea2-b459-6d8dd1c32d79: Head-scripts # Head-scripts
     e02506f6-338a-48a2-bd34-a494d0c615b0: Heading # Heading
     e4b03c43-1547-4163-bcff-dcdca91e0e35: Page # Page
+    e4b4344f-cab2-4b3e-9f7e-51e786bd899d: Adres # Adres
     f08ad308-9831-4279-bb9c-7a386d375e02: Photo # Photo
     f18a3485-9c13-487f-a3c6-ac7b4b83f8be: Icon # Icon
 plugins:

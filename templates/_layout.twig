@@ -55,8 +55,14 @@
         {% if seoDescription %}
             <meta name="description" content="{{ seoDescription }}">
         {% endif %}
+        {#- Open Graph wants language_TERRITORY; the sites only have a language -#}
+        {%- set ogLocales = { nl: 'nl_NL', en: 'en_US' } -%}
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="Oscar Alexander">
+        <meta property="og:locale" content="{{ ogLocales[currentSite.language] ?? currentSite.language|replace({ '-': '_' }) }}">
+        {% for alternate in alternates|filter(a => a.site.id != currentSite.id) %}
+            <meta property="og:locale:alternate" content="{{ ogLocales[alternate.site.language] ?? alternate.site.language|replace({ '-': '_' }) }}">
+        {% endfor %}
         <meta property="og:title" content="{{ seoTitle }}">
         {% if seoDescription %}
             <meta property="og:description" content="{{ seoDescription }}">
@@ -65,7 +71,7 @@
             <meta property="og:url" content="{{ canonicalUrl }}">
         {% endif %}
         {% if ogImage %}
-            {%- set ogTransform = { width: 1200, height: 630, mode: 'crop', format: 'jpg' } -%}
+            {%- set ogTransform = { width: 1200, height: 630, mode: 'crop', format: 'jpg', quality: 85 } -%}
             {#- Generated now: crawlers don't reliably follow Craft's deferred transform URL -#}
             <meta property="og:image" content="{{ ogImage.getUrl(ogTransform, true) }}">
             <meta property="og:image:width" content="1200">
@@ -74,6 +80,8 @@
                 <meta property="og:image:alt" content="{{ ogImage.alt }}">
             {% endif %}
             <meta name="twitter:card" content="summary_large_image">
+        {% else %}
+            <meta name="twitter:card" content="summary">
         {% endif %}
         {% if canonicalUrl %}
             <link rel="canonical" href="{{ canonicalUrl }}">
@@ -84,6 +92,37 @@
         {% if defaultAlternate %}
             <link rel="alternate" hreflang="x-default" href="{{ defaultAlternate.url }}">
         {% endif %}
+        {#- Organization schema from Globals → Company, empty values left out -#}
+        {%- set address = company.address.one() -%}
+        {%- set phone = company.phone|replace({' ': '', '-': ''}) -%}
+        {%- set organization = {
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: (address.organization ?? null) ?: 'Oscar Alexander',
+            url: siteUrl,
+            logo: craft.app.sites.primarySite.baseUrl|trim('/', 'right') ~ '/icon-512.png',
+            email: company.email ?: null,
+            telephone: phone ? (phone starts with '0' ? '+31' ~ phone|slice(1) : phone) : null,
+            vatID: (address.organizationTaxId ?? null) ?: null,
+            identifier: company.cocNumber ? {
+                '@type': 'PropertyValue',
+                propertyID: 'KvK',
+                value: company.cocNumber,
+            } : null,
+            address: address ? {
+                '@type': 'PostalAddress',
+                streetAddress: [address.addressLine1, address.addressLine2]|filter|join(', '),
+                postalCode: address.postalCode,
+                addressLocality: address.locality,
+                addressCountry: address.countryCode,
+            }|filter : null,
+        }|filter -%}
+        <script type="application/ld+json">{{ organization|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE'))|raw }}</script>
+        {#- .ico for old browsers and Google; sizes="32x32" lets browsers that read SVG prefer it -#}
+        <link rel="icon" href="/favicon.ico" sizes="32x32">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/site.webmanifest">
         {{ craft.vite.script('src/js/index.js', false, { 'defer': true }) }}
         {#- Entered by an admin in Globals → Instellingen, output as is -#}
         {{ (settings.headScripts ?? '')|raw }}

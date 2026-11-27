@@ -1,0 +1,125 @@
+cardThumbAlignment: end
+cardView:
+  - address
+tabs:
+  -
+    elementCondition: null
+    elements:
+      -
+        autocapitalize: true
+        autocomplete: false
+        autocorrect: true
+        class: null
+        dateAdded: null
+        disabled: false
+        elementCondition: null
+        id: null
+        inputType: null
+        instructions: null
+        label: null
+        max: null
+        min: null
+        name: null
+        orientation: null
+        placeholder: null
+        readonly: false
+        required: true
+        size: null
+        step: null
+        tip: null
+        title: null
+        type: craft\fieldlayoutelements\addresses\LabelField
+        uid: 50838461-9616-4cc2-85b3-6410f35d4845
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        attribute: countryCode
+        dateAdded: null
+        elementCondition: null
+        id: null
+        instructions: null
+        label: null
+        orientation: null
+        requirable: false
+        tip: null
+        type: craft\fieldlayoutelements\addresses\CountryCodeField
+        uid: 70ff2196-715f-4ab2-8e3d-ef6f3ce69876
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        dateAdded: null
+        elementCondition: null
+        instructions: null
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\addresses\AddressField
+        uid: 52f215ca-839e-440b-beb7-20e339ea3451
+        userCondition: null
+        warning: null
+      -
+        attribute: organization
+        autocapitalize: true
+        autocomplete: false
+        autocorrect: true
+        class: null
+        dateAdded: null
+        disabled: false
+        elementCondition: null
+        id: null
+        inputType: null
+        instructions: null
+        label: Bedrijfsnaam
+        max: null
+        min: null
+        name: null
+        orientation: null
+        placeholder: null
+        readonly: false
+        requirable: true
+        required: false
+        size: null
+        step: null
+        tip: null
+        title: null
+        type: craft\fieldlayoutelements\addresses\OrganizationField
+        uid: f638453c-1b49-4b25-9de0-5a33e382592d
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        attribute: organizationTaxId
+        autocapitalize: true
+        autocomplete: false
+        autocorrect: true
+        class: null
+        dateAdded: null
+        disabled: false
+        elementCondition: null
+        id: null
+        inputType: null
+        instructions: null
+        label: BTW-nummer
+        max: null
+        min: null
+        name: null
+        orientation: null
+        placeholder: null
+        readonly: false
+        requirable: true
+        required: false
+        size: null
+        step: null
+        tip: null
+        title: null
+        type: craft\fieldlayoutelements\addresses\OrganizationTaxIdField
+        uid: 360a7bf6-7ee6-43ef-99b2-7140c24c5262
+        userCondition: null
+        warning: null
+        width: 100
+    name: Content
+    uid: c90f1c09-000c-47d9-bcda-e67f22baa40f
+    userCondition: null
+thumbFieldKey: null
