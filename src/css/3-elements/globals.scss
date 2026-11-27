@@ -69,12 +69,19 @@ a {
     &:hover {
         color: var(--color-link-hover);
     }
+}
 
-    &:focus-visible {
-        border-radius: .125em;
-        outline: 2px solid var(--color-1);
-        outline-offset: 3px;
-    }
+// One focus ring for everything you can tab to; it follows each element's
+// own border radius
+:is(a, button, summary):focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-outline-offset);
+}
+
+// Rounds the ring's corners on plain links. Zero specificity beyond `a`, so a
+// link styled as a component (.btn, .popout__item) keeps its own radius.
+a:where(:focus-visible) {
+    border-radius: .25em;
 }
 
 b,

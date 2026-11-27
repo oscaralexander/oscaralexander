@@ -22,15 +22,15 @@
             background: var(--theme-#{$i}-color-bg);
             color: var(--theme-#{$i}-color-text);
 
-            .u-color-text-accent {
+            .u-text-color-accent {
                 color: var(--theme-#{$i}-color);
             }
 
-            .u-color-text-hc {
+            .u-text-color-hc {
                 color: var(--theme-#{$i}-color-text-hc);
             }
 
-            .u-color-text-lc {
+            .u-text-color-lc {
                 color: var(--theme-#{$i}-color-text-lc);
             }
         }
@@ -72,15 +72,15 @@
         background: var(--theme-inverted-color-bg);
         color: var(--theme-inverted-color);
 
-        .u-color-text-accent {
+        .u-text-color-accent {
             color: var(--theme-inverted-color);
         }
 
-        .u-color-text-hc {
+        .u-text-color-hc {
             color: var(--theme-inverted-color-text-hc);
         }
 
-        .u-color-text-lc {
+        .u-text-color-lc {
             color: var(--theme-inverted-color-text-lc);
         }
     }

@@ -64,10 +64,6 @@
             background: var(--color-bg-tint);
             color: var(--color-text-hc);
         }
-
-        &:focus-visible {
-            outline: none;
-        }
     }
 
     &__icon {

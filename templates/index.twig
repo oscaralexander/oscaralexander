@@ -42,7 +42,7 @@
         { images: entry.showcaseLeft.all(), direction: 'left' },
         { images: entry.showcaseRight.all(), direction: 'right' },
     ]|filter(row => row.images|length) -%}
-    {%- set showcaseTransform = { width: 1280, height: 720, mode: 'crop', format: 'webp' } -%}
+    {%- set showcaseTransform = { width: 1280, height: 720, mode: 'crop', format: 'webp', quality: 95 } -%}
     {% if showcaseRows|length %}
         <section class="showcase js-showcase" aria-label="{{ 'Selected work'|t }}">
             <div class="showcase__stage js-showcase-stage">
@@ -124,7 +124,7 @@
     {% endif %}
     {% set aboutPhoto = entry.aboutPhoto.one() %}
     {% if aboutPhoto %}
-        {% do aboutPhoto.setTransform({ width: 400, height: 533, mode: 'crop', format: 'webp' }) %}
+        {% do aboutPhoto.setTransform({ width: 400, height: 533, mode: 'crop', format: 'webp', quality: 95 }) %}
         {% set aboutImage = {
             src: aboutPhoto.url,
             srcset: aboutPhoto.getSrcset(['1x', '2x']),

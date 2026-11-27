@@ -48,12 +48,6 @@
     // Hover only rolls the label (see roll-label.scss), the colour stays.
     &__contact {
         color: var(--site-header-color);
-
-        &:focus-visible {
-            border-radius: .125em;
-            outline: 2px solid var(--site-header-color);
-            outline-offset: 3px;
-        }
     }
 
     &__langs {
@@ -66,10 +60,6 @@
         a:hover {
             color: var(--site-header-color-muted);
         }
-    }
-
-    a:focus-visible {
-        outline-color: var(--site-header-color);
     }
 }
 

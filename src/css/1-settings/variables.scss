@@ -67,7 +67,7 @@ $sizes: (
     --color-text: #4a5565;
     --color-text-accent: var(--color-1);
     --color-text-hc: #000;
-    --color-text-lc: #99a1af; // Graphite
+    --color-text-lc: #6a7282; // Graphite: 4.8:1 on white (WCAG AA)
 
     --color-border: rgba(0, 0, 0, .18);
     --color-border-hc: #000;
@@ -108,6 +108,10 @@ $sizes: (
 
     // Box shadows
     --box-shadow-m: 0 .5em .5em rgba(0, 0, 0, .05);
+
+    // Keyboard focus ring on links and buttons
+    --focus-outline: 3px solid rgb(from var(--color-1) r g b / .5);
+    --focus-outline-offset: 2px;
 
     // H1
     --h1-color: var(--color-text-hc);

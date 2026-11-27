@@ -8,7 +8,7 @@ settings:
   availableTransforms: ''
   availableVolumes: ''
   characterLimit: null
-  css: '.u-text-color-lc { color: #99a1af; }'
+  css: '.u-text-color-lc { color: #6a7282; }'
   cssFile: null
   defaultTransform: null
   defaultUploadLocationSubpath: null
