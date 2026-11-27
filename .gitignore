@@ -5,7 +5,6 @@
 /node_modules
 /storage
 /web/cpresources
-/web/dist
 /.ddev/.env*
 /web/temp
 /web/uploads

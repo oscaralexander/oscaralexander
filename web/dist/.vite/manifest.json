@@ -1,0 +1,26 @@
+{
+  "src/fonts/archivo-variable.woff2": {
+    "file": "assets/archivo-variable-DY7AcnAa.woff2",
+    "src": "src/fonts/archivo-variable.woff2",
+    "integrity": "sha384-sK7ashXdZW3mDb/AnmaeAW2ca6Ig7x1yiYWcMVqZTrm8YaNjhveXUZmoaB0fWLCr"
+  },
+  "src/fonts/geist-variable.woff2": {
+    "file": "assets/geist-variable-BgDaEnEv.woff2",
+    "src": "src/fonts/geist-variable.woff2",
+    "integrity": "sha384-tOfKDG7slrKYWpwldbm4WtA1FznOX7wj5pBF8ay9j7fVmyOqKahOgmnsaPH/35Rh"
+  },
+  "src/js/index.js": {
+    "file": "assets/app-C7jwD6rQ.js",
+    "name": "app",
+    "src": "src/js/index.js",
+    "isEntry": true,
+    "css": [
+      "assets/app-CIcrQ5sI.css"
+    ],
+    "assets": [
+      "assets/geist-variable-BgDaEnEv.woff2",
+      "assets/archivo-variable-DY7AcnAa.woff2"
+    ],
+    "integrity": "sha384-r98LyVgPaDRd9EeuZmTrUwDSHOS8J48yaKfn4axJVQGWPdPyuN5KEpXtIw5qLjQg"
+  }
+}
