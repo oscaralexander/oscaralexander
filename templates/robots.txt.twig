@@ -1,0 +1,11 @@
+{#- Blocks everything while CRAFT_DISALLOW_ROBOTS is on (dev, staging) -#}
+{%- header "Content-Type: text/plain; charset=utf-8" -%}
+{%- if craft.app.config.general.disallowRobots -%}
+User-agent: *
+Disallow: /
+{%- else -%}
+User-agent: *
+Disallow: /{{ craft.app.config.general.cpTrigger }}/
+
+Sitemap: {{ craft.app.sites.primarySite.baseUrl|trim('/', 'right') }}/sitemap.xml
+{%- endif %}

@@ -18,7 +18,7 @@ The production server can't run npm, so `web/dist` (CSS, JS, fonts and the Vite 
 
 - CSS class names: BEM in kebab-case (`block__element--modifier`, `is-`/`has-` states, `js-` hooks, `u-` utilities). See the `css-naming` skill.
 - SCSS layout: ITCSS-style `src/css/1-settings` … `5-utils`, one block per file in `4-components`, everything imported in `src/css/style.scss`. See the `css-structure` skill.
-- JS components live in `src/js/components` and are bound in `src/js/index.js` by name: `textSplit` binds to `.js-text-split`.
+- JS components live in `src/js/components` and are bound in `src/js/index.js` by name: `textSplit` binds to `.js-text-split`. See the `js-components` skill.
 
 ## Content lives outside git
 

@@ -1,4 +1,4 @@
-import { gsap } from '@js/lib/gsap';
+import { gsap, reducedMotion } from '@js/lib/gsap';
 
 /**
  * Ticker — an endless, draggable row of items.
@@ -48,7 +48,7 @@ export default class Ticker {
         this.speed = parseFloat(dataset.tickerSpeed ?? '0.5') * 60; // px per second
 
         // Multiplies the speed: tweened to 0 on hover, held at 0 for reduced motion
-        this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        this.reducedMotion = reducedMotion;
         this.speedFactor = this.baseSpeedFactor;
 
         this.initListeners();
@@ -83,8 +83,8 @@ export default class Ticker {
         this.resizeObserver.observe(this.$el);
 
         // Item widths may depend on images that are still loading
-        this.nodes.forEach($node => {
-            $node.querySelectorAll('img').forEach($img => {
+        this.nodes.forEach(($node) => {
+            $node.querySelectorAll('img').forEach(($img) => {
                 if (!$img.complete) {
                     $img.addEventListener('load', () => this.scheduleMeasure(), { once: true, signal });
                 }
@@ -101,19 +101,19 @@ export default class Ticker {
         );
 
         // Dragging
-        this.$el.addEventListener('pointerdown', e => this.onDragStart(e), { signal });
-        this.$el.addEventListener('pointermove', e => this.onDrag(e), { signal });
-        this.$el.addEventListener('pointerup', e => this.onDragStop(e), { signal });
-        this.$el.addEventListener('pointercancel', e => this.onDragStop(e), { signal });
+        this.$el.addEventListener('pointerdown', (e) => this.onDragStart(e), { signal });
+        this.$el.addEventListener('pointermove', (e) => this.onDrag(e), { signal });
+        this.$el.addEventListener('pointerup', (e) => this.onDragStop(e), { signal });
+        this.$el.addEventListener('pointercancel', (e) => this.onDragStop(e), { signal });
 
         // Before the pointer is captured it can still slip out and be released elsewhere
-        this.$el.addEventListener('pointerleave', e => !this.hasDragged && this.onDragStop(e), { signal });
-        this.$el.addEventListener('dragstart', e => e.preventDefault(), { signal });
+        this.$el.addEventListener('pointerleave', (e) => !this.hasDragged && this.onDragStop(e), { signal });
+        this.$el.addEventListener('dragstart', (e) => e.preventDefault(), { signal });
 
         // A drag shouldn't end in a click on a link inside the ticker
         this.$el.addEventListener(
             'click',
-            e => {
+            (e) => {
                 if (this.hasDragged) {
                     e.preventDefault();
                     e.stopPropagation();
@@ -124,7 +124,7 @@ export default class Ticker {
         );
 
         if (this.isPauseOnHover) {
-            const tweenSpeedFactor = speedFactor => {
+            const tweenSpeedFactor = (speedFactor) => {
                 gsap.to(this, {
                     duration: 1,
                     ease: 'power2.out',
@@ -133,15 +133,11 @@ export default class Ticker {
                 });
             };
 
-            this.$el.addEventListener(
-                'pointerenter',
-                e => e.pointerType === 'mouse' && tweenSpeedFactor(0),
-                { signal }
-            );
+            this.$el.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && tweenSpeedFactor(0), { signal });
 
             this.$el.addEventListener(
                 'pointerleave',
-                e => e.pointerType === 'mouse' && tweenSpeedFactor(this.baseSpeedFactor),
+                (e) => e.pointerType === 'mouse' && tweenSpeedFactor(this.baseSpeedFactor),
                 { signal }
             );
         }
@@ -269,7 +265,7 @@ export default class Ticker {
     }
 
     appendClones() {
-        this.nodes.forEach($node => {
+        this.nodes.forEach(($node) => {
             const $clone = $node.cloneNode(true);
 
             $clone.setAttribute('aria-hidden', 'true');

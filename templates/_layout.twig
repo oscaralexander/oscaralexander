@@ -92,15 +92,34 @@
         {% if defaultAlternate %}
             <link rel="alternate" hreflang="x-default" href="{{ defaultAlternate.url }}">
         {% endif %}
-        {#- Organization schema from Globals → Company, empty values left out -#}
+        {#-
+            Schema: the business (from Globals → Company) and the person behind
+            it, linked by @id. Empty values are left out.
+        -#}
         {%- set address = company.address.one() -%}
         {%- set phone = company.phone|replace({' ': '', '-': ''}) -%}
+        {%- set rootUrl = craft.app.sites.primarySite.baseUrl|trim('/', 'right') -%}
+        {%- set person = {
+            '@type': 'Person',
+            '@id': rootUrl ~ '/#person',
+            name: 'Oscar Alexander Griffioen',
+            alternateName: 'Alex',
+            gender: 'https://schema.org/Male',
+            url: siteUrl,
+            worksFor: { '@id': rootUrl ~ '/#organization' },
+            sameAs: [
+                'https://github.com/oscaralexander',
+                'https://www.instagram.com/griffioen/',
+                'https://www.linkedin.com/in/agriffioen/',
+            ],
+        } -%}
         {%- set organization = {
-            '@context': 'https://schema.org',
             '@type': 'Organization',
+            '@id': rootUrl ~ '/#organization',
             name: (address.organization ?? null) ?: 'Oscar Alexander',
             url: siteUrl,
-            logo: craft.app.sites.primarySite.baseUrl|trim('/', 'right') ~ '/icon-512.png',
+            logo: rootUrl ~ '/icon-512.png',
+            founder: { '@id': rootUrl ~ '/#person' },
             email: company.email ?: null,
             telephone: phone ? (phone starts with '0' ? '+31' ~ phone|slice(1) : phone) : null,
             vatID: (address.organizationTaxId ?? null) ?: null,
@@ -117,7 +136,7 @@
                 addressCountry: address.countryCode,
             }|filter : null,
         }|filter -%}
-        <script type="application/ld+json">{{ organization|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE'))|raw }}</script>
+        <script type="application/ld+json">{{ { '@context': 'https://schema.org', '@graph': [organization, person] }|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE'))|raw }}</script>
         {#- .ico for old browsers and Google; sizes="32x32" lets browsers that read SVG prefer it -#}
         <link rel="icon" href="/favicon.ico" sizes="32x32">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">

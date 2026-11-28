@@ -10,7 +10,7 @@
     "integrity": "sha384-tOfKDG7slrKYWpwldbm4WtA1FznOX7wj5pBF8ay9j7fVmyOqKahOgmnsaPH/35Rh"
   },
   "src/js/index.js": {
-    "file": "assets/app-C7jwD6rQ.js",
+    "file": "assets/app-Z0T6gE6s.js",
     "name": "app",
     "src": "src/js/index.js",
     "isEntry": true,
@@ -21,6 +21,6 @@
       "assets/geist-variable-BgDaEnEv.woff2",
       "assets/archivo-variable-DY7AcnAa.woff2"
     ],
-    "integrity": "sha384-r98LyVgPaDRd9EeuZmTrUwDSHOS8J48yaKfn4axJVQGWPdPyuN5KEpXtIw5qLjQg"
+    "integrity": "sha384-wfcnfq/t4JtIrlZhtzDdrEFH4gjcqIMeabC2bBYOs3qZl+FU+M44P7hqhU0VCOE2"
   }
 }

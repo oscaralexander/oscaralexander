@@ -1,0 +1,26 @@
+{#-
+    Every live entry that has a URL and a template to render it, with its
+    translations as hreflang alternates. Sections without a template (the
+    services, for now) are left out, as their URLs would 404.
+-#}
+{%- header "Content-Type: application/xml; charset=utf-8" -%}
+{%- set primarySiteId = craft.app.sites.primarySite.id -%}
+{%- set entries = craft.entries.site('*').uri(':notempty:').status('live').all()|filter(entry =>
+    craft.app.view.doesTemplateExist(entry.section.siteSettings[entry.siteId].template ?? '')
+) -%}
+{%- set translations = entries|group(entry => entry.id) -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{% for entry in entries %}
+    <url>
+        <loc>{{ entry.url }}</loc>
+        <lastmod>{{ entry.dateUpdated|atom }}</lastmod>
+{% for translation in translations[entry.id] %}
+        <xhtml:link rel="alternate" hreflang="{{ translation.site.language }}" href="{{ translation.url }}"/>
+{% if translation.siteId == primarySiteId %}
+        <xhtml:link rel="alternate" hreflang="x-default" href="{{ translation.url }}"/>
+{% endif %}
+{% endfor %}
+    </url>
+{% endfor %}
+</urlset>

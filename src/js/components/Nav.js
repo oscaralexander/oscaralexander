@@ -1,3 +1,8 @@
+/**
+ * Nav — the site header: hides the bar while scrolling down (past 10% of the
+ * viewport) and shows it again on the way up, via .is-scrolled, and toggles the
+ * mobile menu through aria-expanded on .js-nav-menu-toggle (the overlay closes it).
+ */
 export default class Nav {
     constructor($el) {
         this.$el = $el;

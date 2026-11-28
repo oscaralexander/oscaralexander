@@ -1,15 +1,24 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollTrigger } from '@js/lib/gsap';
 
-gsap.registerPlugin(ScrollTrigger);
-
+/**
+ * Equinox — exposes an element's scroll progress through the viewport to CSS.
+ *
+ * While the element is in view it sets --equinox (1 → -1, 0 at the centre),
+ * --equinox-abs (its absolute value) and --equinox-pos (0 → 1), and toggles
+ * .is-visible / .is-visible-once. Each toggle dispatches `equinox:toggle` with
+ * `detail.isVisible`. Scrolls along with the nearest .js-equinox-scroller, or
+ * the window.
+ *
+ * Options (data attributes on the root):
+ *   data-equinox-once   stop tracking after the first time it enters
+ */
 export default class Equinox {
     constructor($el) {
         this.$el = $el;
         this.$scroller = $el.closest('.js-equinox-scroller') ?? window;
         this.abortController = new AbortController();
         this.isInitialized = false;
-        this.isOnce = $el.dataset.hasOwnProperty('equinoxOnce');
+        this.isOnce = 'equinoxOnce' in $el.dataset;
 
         this.init();
         this.initListeners();
@@ -25,7 +34,7 @@ export default class Equinox {
         this.scrollTrigger = ScrollTrigger.create({
             horizontal,
             once: this.isOnce,
-            onToggle: self => {
+            onToggle: (self) => {
                 const $el = self.trigger;
                 $el.classList.toggle('is-visible', self.isActive);
 
@@ -41,7 +50,7 @@ export default class Equinox {
                     })
                 );
             },
-            onUpdate: self => {
+            onUpdate: (self) => {
                 if (self.isActive) {
                     const $el = self.trigger;
                     const equinox = self.progress * -2 + 1;

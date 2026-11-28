@@ -1,3 +1,5 @@
+import { reducedMotion } from '@js/lib/gsap';
+
 /**
  * Reveal — one IntersectionObserver for every entrance on the page.
  *
@@ -15,7 +17,7 @@ export default class Reveal {
     constructor($el, options = {}) {
         this.$el = $el;
 
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (reducedMotion.matches) {
             this.$el.classList.add('is-revealed');
             return;
         }
@@ -43,8 +45,8 @@ export default class Reveal {
             document.documentElement.classList.add('is-reveal-ready');
 
             Reveal.observer = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach((entry) => {
+                entries => {
+                    entries.forEach(entry => {
                         if (entry.isIntersecting) {
                             entry.target.classList.add('is-revealed');
                             Reveal.observer.unobserve(entry.target);
