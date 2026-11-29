@@ -40,7 +40,8 @@ export default class Showcase {
 
         const height = $stage.offsetHeight;
         const drawn = $stage.getBoundingClientRect();
-        const layoutTop = this.$el.getBoundingClientRect().top + this.$el.clientTop + parseFloat(getComputedStyle(this.$el).paddingTop);
+        const layoutTop =
+            this.$el.getBoundingClientRect().top + this.$el.clientTop + parseFloat(getComputedStyle(this.$el).paddingTop);
 
         const gapTop = drawn.top - layoutTop;
         const gapBottom = layoutTop + height - drawn.bottom;

@@ -10,17 +10,17 @@
     "integrity": "sha384-tOfKDG7slrKYWpwldbm4WtA1FznOX7wj5pBF8ay9j7fVmyOqKahOgmnsaPH/35Rh"
   },
   "src/js/index.js": {
-    "file": "assets/app-Z0T6gE6s.js",
+    "file": "assets/app-wsyttj_Y.js",
     "name": "app",
     "src": "src/js/index.js",
     "isEntry": true,
     "css": [
-      "assets/app-CIcrQ5sI.css"
+      "assets/app-Cs9UAsgV.css"
     ],
     "assets": [
       "assets/geist-variable-BgDaEnEv.woff2",
       "assets/archivo-variable-DY7AcnAa.woff2"
     ],
-    "integrity": "sha384-wfcnfq/t4JtIrlZhtzDdrEFH4gjcqIMeabC2bBYOs3qZl+FU+M44P7hqhU0VCOE2"
+    "integrity": "sha384-czKtpt/hb/ICq3bnXkGYySvDobi5poeEsjILTyMUJph6mn7W/6QCNc9ohLEbtjJO"
   }
 }

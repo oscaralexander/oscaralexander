@@ -35,7 +35,7 @@ export default class Accordion {
                         this.toggle($item);
                     }
                 },
-                { signal },
+                { signal }
             );
         });
 
@@ -56,7 +56,9 @@ export default class Accordion {
         const isActive = this.isActive();
 
         this.$$items.forEach(($item) => {
-            this.content($item).getAnimations().forEach((animation) => animation.cancel());
+            this.content($item)
+                .getAnimations()
+                .forEach((animation) => animation.cancel());
             delete $item.dataset.closing;
             $item.open = isActive ? this.$$initiallyOpen.includes($item) : true;
 
@@ -109,7 +111,7 @@ export default class Accordion {
                 { height: '0px', opacity: 0 },
                 { height: `${height}px`, opacity: 1 },
             ],
-            { duration: DURATION, easing: EASING },
+            { duration: DURATION, easing: EASING }
         );
     }
 
@@ -130,7 +132,7 @@ export default class Accordion {
                 { height: `${$content.scrollHeight}px`, opacity: 1 },
                 { height: '0px', opacity: 0 },
             ],
-            { duration: DURATION, easing: EASING },
+            { duration: DURATION, easing: EASING }
         );
 
         animation.onfinish = () => {
@@ -146,7 +148,9 @@ export default class Accordion {
         this.abortController.abort();
 
         this.$$items.forEach(($item) => {
-            this.content($item).getAnimations().forEach((animation) => animation.cancel());
+            this.content($item)
+                .getAnimations()
+                .forEach((animation) => animation.cancel());
             delete $item.dataset.closing;
             this.summary($item)?.removeAttribute('tabindex');
         });

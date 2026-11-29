@@ -26,7 +26,7 @@ body {
 }
 
 h1 {
-    color: var(--color-text-hc);
+    color: var(--h1-color);
     font: var(--h1-weight) var(--h1-style) var(--h1-size) / var(--h1-line-height) var(--h1-font);
     font-stretch: var(--h1-stretch);
     letter-spacing: var(--h1-letter-spacing);
@@ -34,7 +34,7 @@ h1 {
 }
 
 h2 {
-    color: var(--color-text-hc);
+    color: var(--h2-color);
     font: var(--h2-weight) var(--h2-style) var(--h2-size) / var(--h2-line-height) var(--h2-font);
     font-stretch: var(--h2-stretch);
     letter-spacing: var(--h2-letter-spacing);
@@ -42,7 +42,7 @@ h2 {
 }
 
 h3 {
-    color: var(--color-text-hc);
+    color: var(--h3-color);
     font: var(--h3-weight) var(--h3-style) var(--h3-size) / var(--h3-line-height) var(--h3-font);
     letter-spacing: var(--h3-letter-spacing);
     text-transform: var(--h3-text-transform);

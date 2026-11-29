@@ -39,7 +39,7 @@ export default class Popout {
                     this.unfollow();
                 }
             },
-            { signal },
+            { signal }
         );
     }
 

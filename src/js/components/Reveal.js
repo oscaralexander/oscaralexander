@@ -45,8 +45,8 @@ export default class Reveal {
             document.documentElement.classList.add('is-reveal-ready');
 
             Reveal.observer = new IntersectionObserver(
-                entries => {
-                    entries.forEach(entry => {
+                (entries) => {
+                    entries.forEach((entry) => {
                         if (entry.isIntersecting) {
                             entry.target.classList.add('is-revealed');
                             Reveal.observer.unobserve(entry.target);
